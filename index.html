@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html.lk,html.lk body{overflow:hidden}
+html.lk body>*:not(#gate){visibility:hidden}
+#gate{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:#0a211f;color:#f7f9f2;font-family:"Inter Tight",system-ui,sans-serif}
+html.lk #gate{display:flex}
+#gate form{width:min(380px,100%);display:flex;flex-direction:column;gap:14px}
+#gate .g1{font-family:"Instrument Serif",Georgia,serif;font-size:44px;line-height:1.05}
+#gate .g2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,249,242,.5)}
+#gate input{font:inherit;font-size:16px;color:#f7f9f2;background:#102f2c;border:1px solid rgba(247,249,242,.22);border-radius:8px;padding:14px 16px;outline:none}
+#gate input:focus{border-color:#d8ff84}
+#gate button{font:inherit;font-weight:600;font-size:15px;color:#0a211f;background:#d8ff84;border:0;border-radius:8px;padding:14px;cursor:pointer}
+#gate .ge{min-height:18px;font-size:13px;color:#ffb4a8}
+</style>
+<title>DSG Signage Q1 Reel</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: a dark scroll film. Hero, counted stats, wall-to-wall photo dividers, a mixed reel, one cover plus gallery per brand, a pinned iteration section, 4K detail clips, then the data and the client change log. */
+:root{
+  --pine:#0a211f; --pine2:#102f2c; --pine3:#1a4440; --cloud:#f7f9f2; --lime:#d8ff84;
+  --mute:rgba(247,249,242,.64); --faint:rgba(247,249,242,.38); --line:rgba(247,249,242,.14);
+  --disp:"Instrument Serif",Georgia,serif; --body:"Inter Tight",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pine);color:var(--cloud);font:400 16px/1.55 var(--body);font-variant-numeric:tabular-nums;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.01em;line-height:.95;margin:0;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:500}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1;margin:0 0 14px;text-wrap:balance}
+h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0 0 10px}
+p{margin:0}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+
+/* hero */
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:-8% 0;z-index:-2}
+.hero .scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 58% 50% at 20% 92%,rgba(10,33,31,.40),rgba(10,33,31,0) 72%)}
+.hero h1,.hero .lead,.hero .eyebrow{text-shadow:0 1px 22px rgba(10,33,31,.4)}
+.hero .eyebrow{color:var(--cloud);text-shadow:0 1px 14px rgba(10,33,31,.75),0 0 2px rgba(10,33,31,.5)}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;overflow:hidden}
+.sl.on,.sl.out{opacity:1}.sl.out{opacity:0}
+.sl img,.esl img{position:absolute;top:0;left:calc(var(--l,-.12)*100%);width:124%;height:124%;max-width:none;object-fit:cover;object-position:var(--op,50% 10%);will-change:transform}
+.sl.on img,.sl.out img{animation:epan 7.6s linear forwards}
+.dots{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:28px;display:flex;gap:6px}
+.dots i{width:22px;height:2px;background:rgba(247,249,242,.32);transition:background .4s}
+.dots i.on{background:var(--lime)}
+.hero .in{padding-block:0 56px;width:100%}
+.hero h1{font-size:clamp(56px,11vw,150px);margin:12px 0 18px}
+.hero h1 em{color:var(--lime);font-style:italic}
+.hero .lead{color:rgba(247,249,242,.82)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.st{background:var(--pine);padding:30px 22px 26px;min-width:0}
+.st .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.st .v{font-family:var(--disp);font-size:clamp(44px,6vw,76px);line-height:1;margin:10px 0 6px}
+.st .n{font-size:13px;color:var(--faint)}
+.st .track{height:3px;background:var(--line);margin-top:12px;border-radius:2px;overflow:hidden}
+.st .track i{display:block;height:100%;width:0;background:var(--lime);transition:width 1.6s var(--ease)}
+.st.on .track i{width:var(--w)}
+
+/* wall-to-wall */
+.wall{position:relative;height:clamp(420px,78vh,760px);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.wall .wimg,.wall video{position:absolute;left:0;right:0;top:-4%;height:108%;z-index:-2;width:100%}
+.wall img,.wall video{width:100%;height:100%;object-fit:cover}
+.wshade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,33,31,.82) 0%,rgba(10,33,31,.1) 55%,rgba(10,33,31,.25) 100%)}
+.wtxt{padding:0 max(16px,env(safe-area-inset-left,0px)) 44px;width:100%;max-width:1180px;margin:0 auto}
+.wtxt h2.disp{font-size:clamp(52px,9vw,130px)}
+.wtxt p{color:rgba(247,249,242,.84);max-width:52ch;margin-top:12px;font-size:17px}
+.bs{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--mute)}
+.bs b{font-family:var(--disp);font-weight:400;color:var(--lime);font-size:30px;margin-right:6px}
+.wall.sm{height:clamp(300px,56vh,520px)}
+.wall .wtxt h2{font-size:clamp(34px,5.4vw,76px);font-family:var(--disp);font-weight:400;line-height:1;margin:0;max-width:20ch}
+
+/* reel + galleries */
+.sec{padding-block:96px}
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start;margin-top:120px}
+.rc{display:flex;flex-direction:column;gap:14px;min-width:0;will-change:transform}
+.ph{margin:0;position:relative;overflow:hidden;border-radius:2px;background:var(--pine2);min-width:0}
+.ph img{width:100%;height:auto}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;font-size:11.5px;color:var(--cloud);background:linear-gradient(0deg,rgba(10,33,31,.85),transparent);opacity:0;transition:opacity .35s}
+.ph:hover figcaption,.ph:focus-within figcaption{opacity:1}
+.ph figcaption b{color:var(--lime);font-weight:500;margin-right:6px}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;padding:14px max(16px,env(safe-area-inset-left,0px)) 14px;max-width:1360px;margin:0 auto;align-items:start}
+.gal .ph{will-change:transform}
+.gal .g0{grid-column:1 / span 5}.gal .g1{grid-column:6 / span 4;margin-top:60px}.gal .g2{grid-column:10 / span 3}.gal .g3{grid-column:2 / span 6;margin-top:20px}
+.gal.two .g0{grid-column:3 / span 8}
+.brand{padding-bottom:70px}
+
+/* before / after */
+.cmp{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.cmpbox{position:relative;aspect-ratio:3200/1786;overflow:hidden;border-radius:2px;background:var(--pine2);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--x:50%}
+.cmpbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.cmpbox .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmpbox .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--lime)}
+.cmpbox .kn{position:absolute;top:50%;left:var(--x);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--lime);color:var(--pine);display:grid;place-items:center;font-size:15px;font-weight:600;box-shadow:0 2px 18px rgba(0,0,0,.4)}
+.cmpbox .tg{position:absolute;top:14px;background:rgba(10,33,31,.78);color:var(--cloud);font-size:12px;letter-spacing:.1em;padding:6px 11px;border-radius:12px;backdrop-filter:blur(4px)}
+.cmpbox .tg b{color:var(--lime);font-weight:500;margin-right:8px}
+.cmpbox .tg.l{left:14px}.cmpbox .tg.r{right:14px}
+.cmpbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmpbox input:focus-visible~.kn{outline:2px solid var(--cloud);outline-offset:3px}
+.cmp2{display:grid;grid-template-columns:1fr minmax(0,440px);gap:48px;align-items:center;margin-top:96px}
+.cmpbox.pt{aspect-ratio:2286/4081}
+.cmp2 .lead{max-width:34ch}
+.cmpcap{display:flex;justify-content:space-between;gap:20px;margin-top:14px;font-size:13px;color:var(--mute)}
+/* next quarter flow */
+.fl{display:grid;grid-template-columns:150px minmax(0,800px);column-gap:30px;margin-top:56px}
+.phl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-top:22px}
+.nw{padding-bottom:0}
+.nd{position:relative;background:var(--pine2);border:1px solid var(--line);border-radius:4px;padding:20px 24px 22px 68px}
+.nd .no{position:absolute;left:22px;top:21px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.nd h4{font-family:var(--disp);font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.1;margin:2px 0 0}
+.nd p{color:var(--mute);font-size:15px;margin-top:10px;max-width:62ch}
+.nd.new{border-color:rgba(216,255,132,.5)}
+.nd.new .no{background:var(--lime);border-color:var(--lime);color:var(--pine);font-weight:600}
+.tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--lime);color:var(--pine);padding:4px 8px;border-radius:9px;margin-left:12px;vertical-align:middle}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.br div{border:1px dashed var(--line);border-radius:3px;padding:12px 14px;font-size:14px;color:var(--mute);line-height:1.5}
+.br b{display:block;color:var(--cloud);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:1px solid var(--line);border-radius:14px;padding:4px 12px;font-size:13px;color:var(--cloud)}
+.ar{height:36px;position:relative;margin-left:36px}
+.ar:before{content:"";position:absolute;left:0;top:0;bottom:7px;width:2px;background:var(--faint)}
+.ar:after{content:"";position:absolute;left:-4px;bottom:0;border:5px solid transparent;border-top:8px solid var(--faint);border-bottom:0}
+
+.nd.hth{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:26px;align-items:start}
+.nd.hth>.no{grid-column:auto}
+.nd.hth .nt{min-width:0}
+.th2{margin:0;grid-row:1}
+.thb{position:relative;width:150px;aspect-ratio:var(--ar,3/4);border-radius:3px;overflow:hidden;background:var(--pine);border:1px solid var(--line)}
+.thb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.thb img.on{opacity:1}
+.thc2{position:absolute;left:8px;bottom:8px;background:rgba(10,33,31,.78);color:var(--cloud);font-size:11px;font-weight:600;letter-spacing:.1em;padding:3px 8px;border-radius:9px;backdrop-filter:blur(4px)}
+.th2 figcaption{margin-top:8px;max-width:150px;font-size:10.5px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+@media (max-width:860px){.nd.hth{grid-template-columns:1fr;row-gap:16px}.th2{grid-row:auto}.thb{width:min(46vw,170px)}.th2 figcaption{max-width:none}}
+@media (max-width:860px){.fl{grid-template-columns:1fr}.phl{padding:26px 0 12px}.phl:empty{display:none}.br{grid-template-columns:1fr}.nd{padding:18px 18px 20px 58px}.nd .no{left:16px}}
+/* iteration film */
+.film{position:relative;height:780vh}
+.fpin{position:sticky;top:0;height:100svh;overflow:hidden}
+.ftrack{height:100%;will-change:transform}
+.stage{height:100svh;display:grid;grid-template-columns:1.55fr 1fr;gap:40px;align-items:center;padding:0 max(16px,env(safe-area-inset-left,0px));max-width:1360px;margin:0 auto}
+.fi{position:relative;width:min(100%,calc(78svh*1.2417));aspect-ratio:2400/1933;border-radius:2px;overflow:hidden;background:var(--pine2);justify-self:center}
+.fi img.fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.fi img.fv.on{opacity:1}
+.vchip{position:absolute;left:14px;bottom:14px;background:rgba(10,33,31,.78);color:var(--cloud);font-size:12px;letter-spacing:.1em;padding:6px 11px;border-radius:12px;backdrop-filter:blur(4px)}
+.vchip b{color:var(--lime);font-weight:500;margin-right:8px}
+.fnext{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:opacity .4s}
+.fc .big{font-family:var(--disp);font-size:clamp(110px,20vw,260px);line-height:.85;color:var(--lime)}
+.fc .of{font-size:15px;color:var(--mute);margin:8px 0 22px}
+.flbl{font-size:15px}
+.flbl b{font-weight:600;margin-right:8px}
+.tape{display:flex;gap:4px;margin-top:20px;flex-wrap:wrap;max-width:420px}
+.tape i{width:14px;height:34px;background:var(--line);border-radius:2px;transition:background .25s,transform .35s var(--ease)}
+.tape i.on{background:var(--lime);transform:scaleY(1.12)}
+.fnote{margin-top:22px;color:var(--mute);font-size:14px;max-width:38ch}
+
+/* detail clips */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1360px;margin:14px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.pair video{width:100%;height:auto;border-radius:2px;background:var(--pine2)}
+.cap{font-size:12px;color:var(--faint);letter-spacing:.06em;margin-top:8px}
+
+
+/* 4K detail */
+.detail{padding-bottom:30px}
+.dgrid{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:56px;max-width:1360px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));align-items:start}
+.dleg{min-width:0}.dleg .stick{top:96px}
+.dvid{justify-self:center;width:min(100%,calc(86svh*9/16));min-width:0}
+.dvid video{width:100%;height:auto;border-radius:2px;background:var(--pine2)}
+.trio{display:grid;grid-template-columns:1fr 1.333fr 1.333fr;gap:14px;max-width:1360px;margin:64px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.trio>div{min-width:0}.trio video{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:2px;background:var(--pine2);display:block}
+.trio>div:first-child video{--ar:1/1}
+/* data sections */
+.band{background:var(--pine2);border-block:1px solid var(--line)}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0 0 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.chart{position:relative;height:300px;display:flex;align-items:flex-end;gap:8px;padding:0 0 26px 34px;margin-top:8px}
+.grid{position:absolute;left:34px;right:0;top:0;bottom:26px;pointer-events:none}
+.grid div{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.grid span{position:absolute;left:-34px;top:-9px;width:28px;text-align:right;font-size:11px;color:var(--faint)}
+.col{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start}
+.col .seg{width:100%;height:0;transition:height 1.5s var(--ease)}
+.col .lab{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--faint);white-space:nowrap}
+.chart.on .seg{height:var(--h)}
+.chart.on .col:nth-child(2) .seg{transition-delay:.05s}.chart.on .col:nth-child(3) .seg{transition-delay:.1s}.chart.on .col:nth-child(4) .seg{transition-delay:.15s}.chart.on .col:nth-child(5) .seg{transition-delay:.2s}.chart.on .col:nth-child(6) .seg{transition-delay:.25s}.chart.on .col:nth-child(7) .seg{transition-delay:.3s}.chart.on .col:nth-child(8) .seg{transition-delay:.35s}.chart.on .col:nth-child(9) .seg{transition-delay:.4s}.chart.on .col:nth-child(10) .seg{transition-delay:.45s}.chart.on .col:nth-child(11) .seg{transition-delay:.5s}.chart.on .col:nth-child(12) .seg{transition-delay:.55s}.chart.on .col:nth-child(13) .seg{transition-delay:.6s}
+.ms{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 24px;font-size:13.5px}
+.ms li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);min-width:0}
+.ms b{color:var(--lime);font-weight:500;min-width:46px}
+.ms span{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+.two>div{min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.bar{display:inline-block;height:8px;border-radius:2px;margin-right:8px;width:0;max-width:90px;transition:width 1.4s var(--ease)}
+.on .bar,.bar.on{width:calc(var(--w)*.9)}
+.note{font-size:13px;color:var(--faint);margin-top:12px;max-width:70ch}
+.ff{display:grid;grid-template-columns:160px 1fr 90px;gap:10px 16px;align-items:center;font-size:14px;margin-top:22px}
+.ff .fb{height:22px;border-radius:3px;width:0;transition:width 1.8s var(--ease)}
+.ff.on .fb{width:var(--w)}
+.ff span:last-child{text-align:right}
+.hist{display:flex;align-items:flex-end;gap:6px;height:190px;margin-top:14px}
+.hc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.hb{width:100%;height:0;background:var(--lime);border-radius:3px 3px 0 0;transition:height 1.4s var(--ease)}
+.hist.on .hb{height:calc(var(--h)*.75)}
+.hv{font-size:11px;color:var(--mute)}.hl{font-size:11px;color:var(--faint)}
+/* log */
+.lgf{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.lgf button{font:inherit;font-size:13px;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:18px;padding:6px 14px;cursor:pointer}
+.lgf button[aria-pressed="true"]{background:var(--lime);color:var(--pine);border-color:var(--lime)}
+.lgf button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.lgl{list-style:none;margin:0;padding:0}
+.lg{display:grid;grid-template-columns:60px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.lg[hidden]{display:none}
+.ld{font-size:13px;font-weight:600;color:var(--lime);padding-top:3px}
+.lb{min-width:0}.lb p{color:var(--mute);margin-top:6px;max-width:75ch;font-size:15px}
+.lt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.lm{font-size:12.5px;color:var(--faint)}
+.cp{font-size:11.5px;padding:2px 10px;border-radius:12px;border:1px solid var(--line);color:var(--cloud)}
+.cp:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}
+.c-SKU:before{background:#8fb8ff}.c-Garment:before{background:#e9c98a}.c-Product:before{background:#7fd6c2}.c-Other:before{background:var(--lime)}
+.th{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.th img{height:92px;width:auto;border-radius:3px;border:1px solid var(--line)}
+footer{padding:70px 0 90px;color:var(--faint);font-size:13px}
+.endf{position:relative;overflow:hidden;isolation:isolate;min-height:80svh;display:flex;align-items:flex-end}
+.endf .egal{position:absolute;inset:0;z-index:-2}
+.endf .scrim2{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(10,33,31,.88) 0%,rgba(10,33,31,.55) 32%,rgba(10,33,31,0) 68%)}
+.endf .in{width:100%}
+.esl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;overflow:hidden}
+.esl.on,.esl.out{opacity:1}.esl.out{opacity:0}
+.esl.on img,.esl.out img{animation:epan 7.6s linear forwards}
+@keyframes epan{from{transform:translate3d(5.65%,0,0)}to{transform:translate3d(-5.65%,0,0)}}
+footer .disp{font-size:clamp(40px,7vw,90px);color:var(--cloud);margin-bottom:14px}
+
+
+/* reel focus pull + viewer */
+.reel .ph{opacity:calc(.42 + var(--f,1)*.58)}
+.reel .ph img{transform:scale(calc(1 + var(--f,0)*.045))}
+.reel .ph.fo figcaption{opacity:1}
+.reel .ph,.bgal .ph{cursor:zoom-in}
+.reel .ph:focus-visible,.bgal .ph:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+#lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(6,20,18,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#lb.on{opacity:1;visibility:visible;transition:opacity .35s}
+#lb .lbi{max-width:min(94vw,1500px);max-height:78svh;width:auto;height:auto;object-fit:contain;border-radius:2px;box-shadow:0 30px 120px rgba(0,0,0,.6);transform:scale(.96);transition:transform .5s var(--ease),opacity .3s}
+#lb.on .lbi{transform:scale(1)}
+#lb .lbi.sw{opacity:0}
+#lb .lbn{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:26px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#lb .lbn b{color:var(--lime);font-weight:500}
+#lb .lbc{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom,0px));text-align:center;padding:0 72px;font-size:14px;letter-spacing:.04em;color:var(--cloud)}
+#lb .lbc b{color:var(--lime);font-weight:500;margin-right:8px}
+.lbb{position:absolute;appearance:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,33,31,.75);color:var(--cloud);font:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s}
+.lbb:hover{background:var(--lime);border-color:var(--lime);color:var(--pine)}
+.lbb:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.lbx{top:18px;right:max(18px,env(safe-area-inset-right,0px))}
+.lbp{left:max(18px,env(safe-area-inset-left,0px));top:50%;margin-top:-24px}
+.lbk{right:max(18px,env(safe-area-inset-right,0px));top:50%;margin-top:-24px}
+@media (max-width:860px){.lbb{width:42px;height:42px}.lbp,.lbk{top:auto;bottom:70px;margin-top:0}#lb .lbi{max-height:70svh}#lb .lbc{bottom:max(124px,env(safe-area-inset-bottom,0px));padding:0 20px}}
+@media (prefers-reduced-motion:reduce){.reel .ph{opacity:1}.reel .ph img{transform:none}#lb,#lb .lbi{transition:none}}
+
+/* open discussion */
+.disc{position:relative;overflow:hidden;isolation:isolate;padding-block:120px 130px}
+.disc:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 55% at 85% 10%,rgba(216,255,132,.13),rgba(216,255,132,0) 70%),radial-gradient(ellipse 50% 50% at 5% 100%,rgba(127,214,194,.10),rgba(127,214,194,0) 70%)}
+.disc h2{font-size:clamp(56px,9vw,128px);line-height:.92;margin:12px 0 18px}
+.disc h2 em{color:var(--lime);font-style:italic}
+.dq{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.dc{position:relative;appearance:none;font:inherit;text-align:left;color:var(--cloud);cursor:pointer;background:var(--pine2);border:1px solid var(--line);border-radius:10px;padding:34px 36px 38px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden;transition:background .45s var(--ease),color .45s var(--ease),transform .45s var(--ease),opacity .45s,border-color .3s}
+.dc:nth-child(5){grid-column:1/-1;min-height:0}
+.dc:hover{transform:translateY(-4px);border-color:rgba(216,255,132,.55)}
+.dc:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.dn{font-family:var(--disp);font-size:clamp(96px,11vw,160px);line-height:.8;color:var(--lime);transition:color .45s var(--ease)}
+.dt{font-family:var(--disp);font-size:clamp(28px,3.2vw,44px);line-height:1.08;letter-spacing:-.005em;max-width:20ch;text-wrap:balance}
+.dq.has .dc{opacity:.35}
+.dq.has .dc.on{opacity:1;background:var(--lime);color:var(--pine);border-color:var(--lime);transform:scale(1.025);z-index:1}
+.dq.has .dc.on .dn{color:var(--pine)}
+.dd{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--ease),opacity .45s}
+.dd>span{display:block;overflow:hidden;min-height:0}
+.dd i{display:block;padding-top:16px;font-style:normal;font-size:15px;line-height:1.5;letter-spacing:.01em;color:var(--mute)}
+.dd b{font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-right:8px;color:var(--faint)}
+.dc.on .dd{grid-template-rows:1fr;opacity:1}
+.dq.has .dc.on .dd i{color:rgba(10,33,31,.68)}.dq.has .dc.on .dd b{color:rgba(10,33,31,.5)}
+.dhint{margin-top:26px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+@media (max-width:860px){.dq{grid-template-columns:1fr}.dc{min-height:0;padding:26px 24px 30px}.disc{padding-block:84px 90px}}
+@media (prefers-reduced-motion:reduce){.dc{transition:none}}
+
+/* closing marquee */
+.end{padding:90px 0 20px;overflow:hidden}
+.mq{overflow:hidden;margin-top:14px}
+.trk{display:flex;gap:14px;width:max-content;will-change:transform}
+.trk figure{margin:0;flex:none}.trk img{height:clamp(190px,26vw,320px);width:auto;border-radius:2px;flex:none}
+.trk figcaption{margin-top:10px;width:0;min-width:100%;font-size:11px;line-height:1.7;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.trk figcaption b{background:var(--lime);color:var(--pine);font-weight:600;padding:2px 7px;border-radius:9px;margin-left:8px;letter-spacing:.08em}
+/* reveal: visible at rest, JS adds .pre only below the fold */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.pre{opacity:0;transform:translateY(28px)}
+
+
+
+/* brands: legend left, gallery right */
+.brands{padding-bottom:40px}
+.bwrap{max-width:1360px;margin:48px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.brow{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:44px;padding:54px 0;border-top:1px solid var(--line)}
+.bleg{min-width:0}.stick{position:sticky;top:84px}
+.bn{font-size:clamp(46px,6vw,84px);margin-bottom:14px}
+.stick p{color:var(--mute);max-width:34ch}
+.stick .bs{flex-direction:column;gap:6px;margin-top:20px}
+.bgal{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;min-width:0}
+.bc{display:flex;flex-direction:column;gap:14px;min-width:0}
+/* loupe */
+.lpsec{padding-bottom:70px}
+.lp{max-width:1360px;margin:36px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.lpimg{position:relative;cursor:crosshair;touch-action:pan-y;border-radius:2px;overflow:hidden;background:var(--pine2);line-height:0}
+.lpimg>img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.ret{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid var(--lime);border-radius:50%;box-shadow:0 0 0 1px rgba(10,33,31,.5);pointer-events:none;left:0;top:0}
+.lens{position:absolute;right:3%;top:50%;width:min(36%,420px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;overflow:hidden;border:2px solid var(--lime);box-shadow:0 18px 60px rgba(10,33,31,.55);background:var(--pine2);pointer-events:none}
+.lens canvas{width:100%;height:100%;display:block}
+.lens .lbl{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font:500 11px/1 var(--body);letter-spacing:.14em;color:var(--pine);background:var(--lime);padding:5px 9px;border-radius:10px}
+.lpcap{padding:0}
+.endv{position:relative;width:100%;aspect-ratio:21/9;background:var(--pine);overflow:hidden;line-height:0}
+.endv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lpimg>img.cal,.lpimg>img.wh{transition:opacity .8s ease}
+.lpimg>img.wh{position:absolute;inset:0;width:100%;height:100%;opacity:0;object-fit:cover}
+.lp[data-v="1"] .lpimg>img.wh{opacity:1}.lp[data-v="1"] .lpimg>img.cal{opacity:0}
+.lpbar{display:flex;justify-content:space-between;align-items:stretch;gap:12px;margin-top:12px}
+.lpb{appearance:none;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:left;cursor:pointer;color:rgba(247,249,242,.74);background:transparent;border:1px solid var(--line);border-radius:14px;padding:10px 14px;line-height:1.5;transition:background .25s,color .25s,border-color .25s}
+.lpb span{display:block;margin-top:3px;letter-spacing:.08em;opacity:.75}
+.lpb:last-child{text-align:right}
+.lpb:hover{border-color:var(--lime);color:var(--cloud)}
+.lpb.on{background:var(--lime);border-color:var(--lime);color:var(--pine)}
+.lpb:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media (max-width:640px){.lpbar{flex-direction:column}.lpb:last-child{text-align:left}}
+@media (max-width:860px){.lens{position:relative;right:auto;top:auto;transform:none;width:min(78vw,340px);margin:14px auto 0;display:block}.lpimg{overflow:visible;line-height:normal}.lpimg>img{border-radius:2px}.ret{display:block}}
+@media (max-width:860px){
+  .dgrid{grid-template-columns:1fr;gap:26px}.dleg .stick{position:static}.trio{grid-template-columns:1fr}.trio>div:first-child video{--ar:4/3}
+  .brow{grid-template-columns:1fr;gap:22px;padding:40px 0}.stick{position:static}.stick .bs{flex-direction:row;gap:26px}
+  .reel{display:block;column-count:2;column-gap:14px;margin-top:80px}.rc{display:contents}.reel .ph{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 14px}
+  .gal{grid-template-columns:repeat(2,1fr)}.gal .g0,.gal .g1,.gal .g2,.gal .g3,.gal.two .g0{grid-column:auto;margin-top:0}.gal.two .g0{grid-column:1 / -1}
+  .stage{grid-template-columns:1fr;gap:12px;align-content:center}.fi{width:min(100%,calc(46svh*1.2417))}.fc .big{font-size:clamp(90px,28vw,150px)}
+  .two{grid-template-columns:1fr;gap:30px}.pair{grid-template-columns:1fr}
+  .ff{grid-template-columns:104px 1fr 62px}
+  .sec{padding-block:64px}
+}
+@media (max-width:860px){.cmp2{grid-template-columns:1fr;gap:26px;margin-top:64px}}
+@media (prefers-reduced-motion:reduce){
+  .mq{overflow-x:auto}
+  html{scroll-behavior:auto}.rv,.col .seg,.bar,.ff .fb,.hb,.st .track i{transition:none}.rv.pre{opacity:1;transform:none}
+}
+</style>
+
+<div id="gate"><form id="gf" autocomplete="off"><div class="g2">Dick's Sporting Goods · Signage Images Q1</div><div class="g1">Enter the password to view.</div><input id="gp" type="password" placeholder="Password" aria-label="Password"><div class="ge" id="ge" role="alert"></div><button type="submit">View</button></form></div>
+<script>
+(function(){var K="1830cee337aaeb";function H(s){var a=0xdeadbeef,b=0x41c6ce57,c;for(var i=0;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16)}
+var d=document.documentElement,ok=false;try{ok=sessionStorage.getItem('dks_ok')===K}catch(e){}
+if(ok)return;d.classList.add('lk');
+addEventListener('DOMContentLoaded',function(){var f=document.getElementById('gf'),p=document.getElementById('gp'),e=document.getElementById('ge');p.focus();
+f.addEventListener('submit',function(ev){ev.preventDefault();if(H(p.value)===K){try{sessionStorage.setItem('dks_ok',K)}catch(x){}d.classList.remove('lk');window.scrollTo(0,0)}else{e.textContent='Incorrect password.';p.select()}})})})();
+</script>
+<header class="hero">
+  <div class="bg" data-px="-.1"><div class="sl" style="--l:-0.070;--op:47% 20%"><img src="img/r01.jpg" width="2400" height="1792" alt="Campaign image" class="" decoding="async"></div><div class="sl" style="--l:-0.164;--op:60% 10%"><img src="img/h2.jpg" width="2400" height="1792" alt="Campaign image" class="" decoding="async"></div><div class="sl" style="--l:-0.070;--op:50% 15%"><img src="img/s1.jpg" width="2400" height="1018" alt="Campaign image" class="" decoding="async"></div><div class="sl" style="--l:-0.102;--op:55% 15%"><img src="img/g1.jpg" width="2400" height="1018" alt="Campaign image" class="" decoding="async"></div><div class="sl" style="--l:-0.139;--op:58% 15%"><img src="img/v0.jpg" width="2400" height="1792" alt="Campaign image" class="" decoding="async"></div><div class="sl" style="--l:-0.070;--op:52% 10%"><img src="img/d3.jpg" width="2400" height="1018" alt="Campaign image" class="" decoding="async"></div></div><div class="scrim"></div><div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="in">
+    <div class="eyebrow">Dick's Sporting Goods · Project 335382</div>
+    <h1 class="disp">Signage Images <em>Q1</em></h1>
+    <p class="lead">A journey across the Signage Q1 project from Aug 17 to Nov 11, 2026.</p>
+  </div>
+</header>
+
+<section class="stats" aria-label="Summary">
+  <div class="st rv"><div class="k">Hours logged</div><div class="v"><span class="cnt" data-to="1874" data-fmt="1">1,874</span></div><div class="n">All hours, incl. a separate system</div></div>
+  <div class="st rv" id="pct"><div class="k">Of the estimate</div><div class="v"><span class="cnt" data-to="97">97</span>%</div><div class="n">1,927 h high estimate</div><div class="track"><i style="--w:97%"></i></div></div>
+  <div class="st rv"><div class="k">Shots</div><div class="v"><span class="cnt" data-to="43">43</span></div><div class="n">3 batches</div></div>
+  <div class="st rv"><div class="k">Options approved</div><div class="v"><span class="cnt" data-to="86">86</span></div><div class="n">All QC approved</div></div>
+  <div class="st rv"><div class="k">Images generated</div><div class="v"><span class="cnt" data-to="2810" data-fmt="1">2,810</span>+</div><div class="n">Minimum count</div></div>
+  <div class="st rv"><div class="k">Briefing updates</div><div class="v"><span class="cnt" data-to="22">22</span></div><div class="n">Oct 2 to Nov 4</div></div>
+</section>
+
+<section class="sec lpsec" id="fidelity">
+  <div class="in rv">
+    <div class="eyebrow">Pattern and garment fidelity</div>
+    <h2>High-complexity patterns, held to the garment</h2>
+    <p class="lead">Adherence to fine detail in stripes and complex prints, delivered at 12K resolution.</p>
+  </div>
+  <div class="lp" id="lp">
+    <div class="lpimg"><img src="img/s1.jpg" width="2400" height="1018" alt="Calia Swim shot 24" class="cal" decoding="async"><img class="wh" src="img/wh5l.jpg" width="2400" height="1018" alt="Walter Hagen shot 5, option 1" loading="lazy" decoding="async"><i class="ret" id="ret" aria-hidden="true"></i>
+      <div class="lens" id="lens" aria-hidden="true"><canvas id="lc"></canvas><span class="lbl">50%</span></div>
+    </div>
+    <div class="cap lpcap lpbar"><button type="button" class="lpb on" data-v="0" aria-pressed="true">Calia Swim · Shot 24 · Option 1<span>Original plate 16,663 × 7,069 px</span></button><button type="button" class="lpb" data-v="1" aria-pressed="false">Walter Hagen · Shot 5 · Option 1<span>Original plate 14,475 × 8,079 px, cropped</span></button></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="in rv">
+    <div class="eyebrow">Selected work</div>
+    <h2>A mixed reel</h2>
+    <p class="lead">Final options from across the brands. A selection, not the full set.</p>
+  </div>
+  <div class="in"><div class="reel"><div class="rc" data-px="0.025"><figure class="ph"><img src="img/r01.jpg" width="2400" height="1792" alt="VRST shot 25" class="" decoding="async"><figcaption><b>VRST</b> Shot 25 · Option 2</figcaption></figure><figure class="ph"><img src="img/r04.jpg" width="1195" height="1600" alt="Walter Hagen shot 7" class="" decoding="async"><figcaption><b>Walter Hagen</b> Shot 7 · Option 1</figcaption></figure><figure class="ph"><img src="img/r09.jpg" width="1289" height="1600" alt="VRST shot 30" class="" decoding="async"><figcaption><b>VRST</b> Shot 30 · Option 1</figcaption></figure><figure class="ph"><img src="img/r07.jpg" width="1600" height="1195" alt="DSG shot 34A" class="" decoding="async"><figcaption><b>DSG</b> Shot 34A · Option 1</figcaption></figure></div><div class="rc" data-px="-0.02"><figure class="ph"><img src="img/r02.jpg" width="893" height="1600" alt="Calia Swim shot 22" class="" decoding="async"><figcaption><b>Calia Swim</b> Shot 22 · Option 2</figcaption></figure><figure class="ph"><img src="img/r05.jpg" width="1600" height="1600" alt="Calia shot 13" class="" decoding="async"><figcaption><b>Calia</b> Shot 13 · Option 1</figcaption></figure><figure class="ph"><img src="img/r11.jpg" width="1600" height="679" alt="DSG shot 36" class="" decoding="async"><figcaption><b>DSG</b> Shot 36 · Option 1</figcaption></figure><figure class="ph"><img src="img/r10.jpg" width="1600" height="1289" alt="Calia Golf shot 9" class="" decoding="async"><figcaption><b>Calia Golf</b> Shot 9 · Option 2</figcaption></figure></div><div class="rc" data-px="0.035"><figure class="ph"><img src="img/r03.jpg" width="1600" height="1289" alt="DSG shot 37" class="" decoding="async"><figcaption><b>DSG</b> Shot 37 · Option 1</figcaption></figure><figure class="ph"><img src="img/r13.jpg" width="1600" height="1195" alt="Walter Hagen shot 6" class="" decoding="async"><figcaption><b>Walter Hagen</b> Shot 6 · Option 1</figcaption></figure><figure class="ph"><img src="img/r08.jpg" width="1600" height="679" alt="Calia Swim shot 24" class="" decoding="async"><figcaption><b>Calia Swim</b> Shot 24 · Option 2</figcaption></figure><figure class="ph"><img src="img/r15.jpg" width="1600" height="1289" alt="DSG shot 34B" class="" decoding="async"><figcaption><b>DSG</b> Shot 34B · Option 2</figcaption></figure><figure class="ph"><img src="img/r12.jpg" width="1289" height="1600" alt="Calia shot 19" class="" decoding="async"><figcaption><b>Calia</b> Shot 19 · Option 2</figcaption></figure></div><div class="rc" data-px="-0.03"><figure class="ph"><img src="img/r06.jpg" width="1195" height="1600" alt="VRST shot 28" class="" decoding="async"><figcaption><b>VRST</b> Shot 28 · Option 2</figcaption></figure><figure class="ph"><img src="img/r16.jpg" width="893" height="1600" alt="Calia Swim shot 23" class="" decoding="async"><figcaption><b>Calia Swim</b> Shot 23 · Option 1</figcaption></figure><figure class="ph"><img src="img/r14.jpg" width="1600" height="1289" alt="VRST shot 29" class="" decoding="async"><figcaption><b>VRST</b> Shot 29 · Option 1</figcaption></figure></div></div></div>
+</section>
+
+<section class="sec brands" id="brands">
+  <div class="in rv"><div class="eyebrow">By brand</div><h2>Brand by brand</h2><p class="lead">Final options for each brand, with the number of images generated and options approved.</p></div>
+  <div class="bwrap"><div class="brow rv" id="b-calia">
+<div class="bleg"><div class="stick"><h3 class="disp bn">Calia</h3><p>Studio, outfitting and washed cotton. One lighting setup carried across the studio range.</p><div class="bs"><span><b class="cnt" data-to="478">478</b> generated</span><span><b class="cnt" data-to="16">16</b> options approved</span></div></div></div>
+<div class="bgal"><div class="bc"><figure class="ph"><img src="img/p/p08.jpg" width="1600" height="1600" alt="Calia shot 13" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 13 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p10.jpg" width="1600" height="893" alt="Calia shot 14" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 14 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p14.jpg" width="1600" height="893" alt="Calia shot 16" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 16 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p16.jpg" width="1600" height="893" alt="Calia shot 17" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 17 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p17.jpg" width="1600" height="679" alt="Calia shot 17" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 17 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p18.jpg" width="1289" height="1600" alt="Calia shot 19" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 19 · Option 2</figcaption></figure></div><div class="bc"><figure class="ph"><img src="img/p/p09.jpg" width="1600" height="1600" alt="Calia shot 13" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 13 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p11.jpg" width="1600" height="893" alt="Calia shot 14" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 14 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p12.jpg" width="1600" height="1195" alt="Calia shot 15" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 15 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p13.jpg" width="1600" height="1195" alt="Calia shot 15" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 15 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p15.jpg" width="1195" height="1600" alt="Calia shot 16" loading="lazy" decoding="async"><figcaption><b>Calia</b> Shot 16 · Option 2</figcaption></figure></div></div></div><div class="brow rv" id="b-calia-swim">
+<div class="bleg"><div class="stick"><h3 class="disp bn">Calia Swim</h3><p>Poolside, in daylight, with prints and group framing.</p><div class="bs"><span><b class="cnt" data-to="335">335</b> generated</span><span><b class="cnt" data-to="8">8</b> options approved</span></div></div></div>
+<div class="bgal"><div class="bc"><figure class="ph"><img src="img/p/p19.jpg" width="893" height="1600" alt="Calia Swim shot 21" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 21 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p21.jpg" width="893" height="1600" alt="Calia Swim shot 22" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 22 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p23.jpg" width="893" height="1600" alt="Calia Swim shot 23" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 23 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p25.jpg" width="1600" height="679" alt="Calia Swim shot 24" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 24 · Option 1</figcaption></figure></div><div class="bc"><figure class="ph"><img src="img/p/p20.jpg" width="893" height="1600" alt="Calia Swim shot 21" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 21 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p22.jpg" width="893" height="1600" alt="Calia Swim shot 22" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 22 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p24.jpg" width="893" height="1600" alt="Calia Swim shot 23" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 23 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p26.jpg" width="1600" height="679" alt="Calia Swim shot 24" loading="lazy" decoding="async"><figcaption><b>Calia Swim</b> Shot 24 · Option 2</figcaption></figure></div></div></div><div class="brow rv" id="b-calia-golf">
+<div class="bleg"><div class="stick"><h3 class="disp bn">Calia Golf</h3><p>On the course.</p><div class="bs"><span><b class="cnt" data-to="114">114</b> generated</span><span><b class="cnt" data-to="4">4</b> options approved</span></div></div></div>
+<div class="bgal"><div class="bc"><figure class="ph"><img src="img/p/p06.jpg" width="1600" height="679" alt="Calia Golf shot 09" loading="lazy" decoding="async"><figcaption><b>Calia Golf</b> Shot 9 · Option 1</figcaption></figure></div><div class="bc"><figure class="ph"><img src="img/p/p07.jpg" width="1600" height="1289" alt="Calia Golf shot 09" loading="lazy" decoding="async"><figcaption><b>Calia Golf</b> Shot 9 · Option 2</figcaption></figure></div></div></div><div class="brow rv" id="b-vrst">
+<div class="bleg"><div class="stick"><h3 class="disp bn">VRST</h3><p>On location, from street runs to a rooftop at sunset.</p><div class="bs"><span><b class="cnt" data-to="432">432</b> generated</span><span><b class="cnt" data-to="14">14</b> options approved</span></div></div></div>
+<div class="bgal"><div class="bc"><figure class="ph"><img src="img/p/p28.jpg" width="1600" height="1195" alt="VRST shot 25" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 25 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p27.jpg" width="1600" height="1195" alt="VRST shot 25" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 25 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p29.jpg" width="1600" height="1195" alt="VRST shot 26" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 26 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p30.jpg" width="1600" height="1195" alt="VRST shot 26" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 26 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p31.jpg" width="1600" height="1195" alt="VRST shot 28" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 28 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p33.jpg" width="1600" height="1289" alt="VRST shot 29" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 29 · Option 1</figcaption></figure></div><div class="bc"><figure class="ph"><img src="img/p/p32.jpg" width="1195" height="1600" alt="VRST shot 28" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 28 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p34.jpg" width="1600" height="1289" alt="VRST shot 29" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 29 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p35.jpg" width="1289" height="1600" alt="VRST shot 30" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 30 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p36.jpg" width="1289" height="1600" alt="VRST shot 30" loading="lazy" decoding="async"><figcaption><b>VRST</b> Shot 30 · Option 2</figcaption></figure></div></div></div><div class="brow rv" id="b-dsg">
+<div class="bleg"><div class="stick"><h3 class="disp bn">DSG</h3><p>Field, track and court.</p><div class="bs"><span><b class="cnt" data-to="803">803</b> generated</span><span><b class="cnt" data-to="22">22</b> options approved</span></div></div></div>
+<div class="bgal"><div class="bc"><figure class="ph"><img src="img/p/p37.jpg" width="1600" height="1195" alt="DSG shot 34A" loading="lazy" decoding="async"><figcaption><b>DSG</b> Shot 34A · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p39.jpg" width="1600" height="679" alt="DSG shot 34B" loading="lazy" decoding="async"><figcaption><b>DSG</b> Shot 34B · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p40.jpg" width="1600" height="1289" alt="DSG shot 34B" loading="lazy" decoding="async"><figcaption><b>DSG</b> Shot 34B · Option 2</figcaption></figure></div><div class="bc"><figure class="ph"><img src="img/p/p38.jpg" width="1600" height="1195" alt="DSG shot 34A" loading="lazy" decoding="async"><figcaption><b>DSG</b> Shot 34A · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p41.jpg" width="1600" height="679" alt="DSG shot 36" loading="lazy" decoding="async"><figcaption><b>DSG</b> Shot 36 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p42.jpg" width="1600" height="1289" alt="DSG shot 37" loading="lazy" decoding="async"><figcaption><b>DSG</b> Shot 37 · Option 1</figcaption></figure></div></div></div><div class="brow rv" id="b-walter-hagen">
+<div class="bleg"><div class="stick"><h3 class="disp bn">Walter Hagen</h3><p>Fairway and green.</p><div class="bs"><span><b class="cnt" data-to="557">557</b> generated</span><span><b class="cnt" data-to="16">16</b> options approved</span></div></div></div>
+<div class="bgal"><div class="bc"><figure class="ph"><img src="img/p/p44.jpg" width="1195" height="1600" alt="Walter Hagen shot 01" loading="lazy" decoding="async"><figcaption><b>Walter Hagen</b> Shot 1 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p01.jpg" width="893" height="1600" alt="Walter Hagen shot 05" loading="lazy" decoding="async"><figcaption><b>Walter Hagen</b> Shot 5 · Option 2</figcaption></figure><figure class="ph"><img src="img/p/p02.jpg" width="1600" height="1195" alt="Walter Hagen shot 06" loading="lazy" decoding="async"><figcaption><b>Walter Hagen</b> Shot 6 · Option 2</figcaption></figure></div><div class="bc"><figure class="ph"><img src="img/p/p00.jpg" width="1600" height="893" alt="Walter Hagen shot 05" loading="lazy" decoding="async"><figcaption><b>Walter Hagen</b> Shot 5 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p03.jpg" width="1600" height="1195" alt="Walter Hagen shot 06" loading="lazy" decoding="async"><figcaption><b>Walter Hagen</b> Shot 6 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p04.jpg" width="1195" height="1600" alt="Walter Hagen shot 07" loading="lazy" decoding="async"><figcaption><b>Walter Hagen</b> Shot 7 · Option 1</figcaption></figure><figure class="ph"><img src="img/p/p05.jpg" width="1195" height="1600" alt="Walter Hagen shot 07" loading="lazy" decoding="async"><figcaption><b>Walter Hagen</b> Shot 7 · Option 2</figcaption></figure></div></div></div></div>
+</section>
+
+<section class="film" id="film">
+  <div class="fpin"><div class="ftrack" id="ftrack"><div class="stage" data-i="0"><div class="fi"><img class="fv" src="img/f/c9_1.jpg" width="2400" height="1933" alt="Calia Golf shot 9, version 1" decoding="async"><img class="fv" src="img/f/c9_2.jpg" width="2400" height="1933" alt="Calia Golf shot 9, version 2" decoding="async"><img class="fv" src="img/f/c9_3.jpg" width="2400" height="1933" alt="Calia Golf shot 9, version 3" decoding="async"><img class="fv" src="img/f/c9_4.jpg" width="2400" height="1933" alt="Calia Golf shot 9, version 4" decoding="async"><img class="fv" src="img/f/c9_5.jpg" width="2400" height="1933" alt="Calia Golf shot 9, version 5" decoding="async"><img class="fv on" src="img/f/c9_6.jpg" width="2400" height="1933" alt="Calia Golf shot 9, version 6" decoding="async"><div class="vchip"><b>V6</b><span></span></div></div><div class="fc"><div class="eyebrow">Iterations · 1 of 2</div><div class="big"><span class="fnum">6</span></div><div class="of">versions on this option, <span>6</span> in total</div><div class="flbl"><b>Calia Golf 9</b> Option 1</div><div class="tape"></div></div></div><div class="stage" data-i="1"><div class="fi"><img class="fv" src="img/f/v29_1.jpg" width="2400" height="1933" alt="VRST shot 29, version 1" decoding="async" loading="lazy"><img class="fv" src="img/f/v29_3.jpg" width="2400" height="1933" alt="VRST shot 29, version 3" decoding="async" loading="lazy"><img class="fv" src="img/f/v29_4.jpg" width="2400" height="1933" alt="VRST shot 29, version 4" decoding="async" loading="lazy"><img class="fv" src="img/f/v29_5.jpg" width="2400" height="1933" alt="VRST shot 29, version 5" decoding="async" loading="lazy"><img class="fv on" src="img/f/v29_6.jpg" width="2400" height="1933" alt="VRST shot 29, version 6" decoding="async" loading="lazy"><div class="vchip"><b>V6</b><span></span></div></div><div class="fc"><div class="eyebrow">Iterations · 2 of 2</div><div class="big"><span class="fnum">6</span></div><div class="of">versions on this option, <span>6</span> in total</div><div class="flbl"><b>VRST 29</b> Option 2</div><div class="tape"></div></div></div></div></div>
+</section>
+
+<section class="sec" id="cmp">
+  <div class="cmp">
+    <div class="rv" style="margin-bottom:30px"><div class="eyebrow">First version to approved</div><h2>DSG Shot 43, V1 against V11</h2>
+    <p class="lead">Our workflows isolate the areas under iteration while the rest of the image stays consistent from V1 to the final version.</p></div>
+    <div class="cmpbox rv" id="cmpbox">
+      <img src="img/sl/v11.jpg" width="3200" height="1786" alt="DSG shot 43, version 11, approved" decoding="async" loading="lazy">
+      <img class="top" src="img/sl/v1.jpg" width="3200" height="1786" alt="DSG shot 43, version 1" decoding="async" loading="lazy">
+      <div class="hd"></div><div class="kn" aria-hidden="true">&#8596;</div>
+      <div class="tg l"><b>V1</b>first version</div><div class="tg r"><b>V11</b>approved</div>
+      <input type="range" min="0" max="100" value="50" step="0.1" id="cmprng" aria-label="Compare version 1 and version 11">
+    </div>
+    <div class="cmpcap"><span>DSG &middot; Shot 43 &middot; Option 2</span><span>Both shown at the same scale</span></div>
+    <div class="cmp2">
+      <div class="rv"><div class="eyebrow">Another example</div><h2>Calia Golf Shot 8, V1 against V7</h2>
+      <p class="lead">AI content production lets us change and fine-tune creative after generation, acting on pose updates and environmental changes while sustaining mood, framing, lighting and character expression.</p>
+      <div class="cmpcap" style="margin-top:22px"><span>Calia Golf &middot; Shot 8</span></div></div>
+      <div class="cmpbox pt rv">
+        <img src="img/sl/g8_v7.jpg" width="2286" height="4081" alt="Calia Golf shot 8, version 7" decoding="async" loading="lazy">
+        <img class="top" src="img/sl/g8_v1.jpg" width="2286" height="4081" alt="Calia Golf shot 8, version 1" decoding="async" loading="lazy">
+        <div class="hd"></div><div class="kn" aria-hidden="true">&#8596;</div>
+        <div class="tg l"><b>V1</b>first version</div><div class="tg r"><b>V7</b>final</div>
+        <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare version 1 and version 7">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec detail" id="detail">
+  <div class="dgrid">
+    <div class="dleg rv"><div class="stick"><div class="eyebrow">12K detail</div><h2>An ode to complexity</h2>
+      <p class="lead">Pushing AI technology to the limit, we ran some patterns through multiple isolated generation passes so the models could process the garment complexity. This pattern is the combination of 42 independent image generations at the post-production stage.</p>
+      <div class="cap">WALTER HAGEN · SHOT 5 · OPTION 2</div></div></div>
+    <div class="dvid rv"><video muted loop playsinline preload="metadata" poster="img/p/p01.jpg" src="vid/zwh5.mp4"></video></div>
+  </div>
+  <div class="trio">
+    <div><video muted loop playsinline preload="metadata" poster="img/c5.jpg" src="vid/t13.mp4"></video><div class="cap">CALIA · SHOT 13 · OPTION 2 · BUTTONS AT 100%</div></div>
+    <div><video muted loop playsinline preload="metadata" poster="img/r01.jpg" src="vid/t25.mp4"></video><div class="cap">VRST · SHOT 25 · OPTION 2 · SHORT PATTERN AT 100%</div></div>
+    <div><video muted loop playsinline preload="metadata" poster="img/r13.jpg" src="vid/t06.mp4"></video><div class="cap">WALTER HAGEN · SHOT 6 · OPTION 1 · SHOULDER AND ZIPPER AT 100%</div></div>
+  </div>
+</section>
+
+<section class="wall sm"><div class="wimg" data-px="-.04"><img src="img/g1.jpg" width="2400" height="1018" alt="Calia Golf" style="object-position:60% 0%" decoding="async"></div></section>
+<section class="sec band" id="effort">
+  <div class="in">
+    <div class="rv"><div class="eyebrow">Effort</div><h2><span class="cnt" data-to="1874" data-fmt="1">1,874</span> hours</h2>
+    <p class="lead">Learnings and workflow optimizations from previous quarters allowed us to streamline the avatar, image generation and visual exploration stages, balancing the added upscale and post-production stages.</p></div>
+    <ul class="legend" style="margin-top:26px"><li><i style="background:#d8ff84"></i>Creatives</li><li><i style="background:#f7f9f2"></i>Leads</li><li><i style="background:#7fd6c2"></i>QC team</li><li><i style="background:#8fb8ff"></i>Production</li><li><i style="background:#9aa8a4"></i>Support</li></ul>
+    <div class="chart" id="chart"><div class="grid"></div></div>
+    <ul class="ms"><li><b>Sep 22</b><span>B1 raw AI output</span></li><li><b>Sep 29</b><span>B2 raw AI output</span></li><li><b>Oct 2</b><span>B1 V1 retouch</span></li><li><b>Oct 6</b><span>B3 raw AI output</span></li><li><b>Oct 8</b><span>B2 V1 retouch</span></li><li><b>Oct 16</b><span>B3 DSG V1 retouch</span></li><li><b>Oct 22</b><span>B2 first upscales</span></li><li><b>Oct 26</b><span>B1 upscales + B2 V2</span></li><li><b>Oct 30</b><span>B1/B2 final TIFFs</span></li><li><b>Nov 6</b><span>B3 final TIFFs</span></li></ul>
+    <div class="two">
+      <div><h3>By role</h3><div class="tbl" id="roles"><table><thead><tr><th>Role</th><th>Hours</th><th>Share</th></tr></thead><tbody><tr><td>Creatives</td><td>1,156 h</td><td><span class="bar" style="--w:61.7%;background:#d8ff84"></span>62%</td></tr><tr><td>Leads</td><td>441 h</td><td><span class="bar" style="--w:23.5%;background:#f7f9f2"></span>24%</td></tr><tr><td>QC team</td><td>88 h</td><td><span class="bar" style="--w:4.7%;background:#7fd6c2"></span>5%</td></tr><tr><td>Production</td><td>187 h</td><td><span class="bar" style="--w:10.0%;background:#8fb8ff"></span>10%</td></tr><tr><td>Support</td><td>2 h</td><td><span class="bar" style="--w:0.1%;background:#9aa8a4"></span>0%</td></tr></tbody></table></div></div>
+      <div><h3>By creative</h3><div class="tbl"><table><thead><tr><th>Creative</th><th>Hours</th><th>Versions</th><th>Options</th></tr></thead><tbody><tr><td>Creative 1</td><td>258</td><td>121</td><td>41</td></tr><tr><td>Creative 2</td><td>256</td><td>100</td><td>46</td></tr><tr><td>Creative 3</td><td>255</td><td>306</td><td>63</td></tr><tr><td>Creative 4</td><td>164</td><td>46</td><td>21</td></tr><tr><td>Creative 5</td><td>140</td><td>51</td><td>24</td></tr><tr><td>Creative 6</td><td>35</td><td>12</td><td>9</td></tr><tr><td>Creative 7</td><td>32</td><td>3</td><td>3</td></tr><tr><td>Creative 8</td><td>16</td><td>5</td><td>4</td></tr><tr><td>Creative 9</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div></div>
+    </div>
+    <p class="note">Versions and options count the files each creative uploaded in the review tool. Hours include all project work, so they do not map one to one to uploads.</p>
+  </div>
+</section>
+
+<section class="wall sm"><div class="wimg" data-px="-.04"><img src="img/d3.jpg" width="2400" height="1018" alt="DSG" style="object-position:48% 0%" decoding="async"></div></section>
+<section class="sec">
+  <div class="in">
+    <div class="rv"><div class="eyebrow">Generation to approval</div><h2>From generation to approval</h2>
+    <p class="lead">Our generation stage was vast. The team was briefed thoroughly on brand and art direction alignment, and from more than 2,810 independent generations, 86 were approved.</p></div>
+    <div class="ff" id="ff">
+      <span>Images generated</span><span class="fb" style="--w:100%;background:#9aa8a4"></span><span>2,810+</span>
+      <span>Versions pushed</span><span class="fb" style="--w:calc(752/2810*100%);background:var(--cloud)"></span><span>752</span>
+      <span>Options approved</span><span class="fb" style="--w:calc(86/2810*100%);background:var(--lime)"></span><span>86</span>
+    </div>
+    <p class="note">About 33 generated images for every approved option. The generated count only includes images named by the generation tool, so it is a minimum.</p>
+    <div class="tbl" style="margin-top:26px"><table><thead><tr><th>Batch</th><th>Shots</th><th>Options</th><th>Versions</th><th>Avg per option</th><th>Most on one option</th></tr></thead><tbody><tr><td>Batch 1</td><td>16</td><td>32</td><td>276</td><td>8.6</td><td>14</td></tr><tr><td>Batch 2</td><td>13</td><td>26</td><td>260</td><td>10.0</td><td>17</td></tr><tr><td>Batch 3</td><td>14</td><td>28</td><td>216</td><td>7.7</td><td>10</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="wall sm"><div class="wimg" data-px="-.04"><img src="img/r08.jpg" width="1600" height="679" alt="Calia Swim" style="object-position:58% 0%" decoding="async"></div></section>
+<section class="sec band">
+  <div class="in">
+    <div class="rv"><div class="eyebrow">Iterations</div><h2>8.7 versions per option*</h2><p class="lead">*All post-production internal and client rounds included. Learnings from this quarter aim to significantly reduce the number of shots that go past the 10th round of review and to move our approval peak to V6, down from V8, in the next season.</p></div>
+    <div class="two">
+      <div><h3>Options by number of versions</h3><div class="hist" id="hist"><div class="hc"><div class="hv">0</div><div class="hb" style="--h:0%"></div><div class="hl">1</div></div><div class="hc"><div class="hv">0</div><div class="hb" style="--h:0%"></div><div class="hl">2</div></div><div class="hc"><div class="hv">0</div><div class="hb" style="--h:0%"></div><div class="hl">3</div></div><div class="hc"><div class="hv">2</div><div class="hb" style="--h:12%"></div><div class="hl">4</div></div><div class="hc"><div class="hv">4</div><div class="hb" style="--h:24%"></div><div class="hl">5</div></div><div class="hc"><div class="hv">10</div><div class="hb" style="--h:59%"></div><div class="hl">6</div></div><div class="hc"><div class="hv">12</div><div class="hb" style="--h:71%"></div><div class="hl">7</div></div><div class="hc"><div class="hv">17</div><div class="hb" style="--h:100%"></div><div class="hl">8</div></div><div class="hc"><div class="hv">16</div><div class="hb" style="--h:94%"></div><div class="hl">9</div></div><div class="hc"><div class="hv">6</div><div class="hb" style="--h:35%"></div><div class="hl">10</div></div><div class="hc"><div class="hv">6</div><div class="hb" style="--h:35%"></div><div class="hl">11</div></div><div class="hc"><div class="hv">7</div><div class="hb" style="--h:41%"></div><div class="hl">12</div></div><div class="hc"><div class="hv">1</div><div class="hb" style="--h:6%"></div><div class="hl">13</div></div><div class="hc"><div class="hv">2</div><div class="hb" style="--h:12%"></div><div class="hl">14</div></div><div class="hc"><div class="hv">1</div><div class="hb" style="--h:6%"></div><div class="hl">15</div></div><div class="hc"><div class="hv">0</div><div class="hb" style="--h:0%"></div><div class="hl">16</div></div><div class="hc"><div class="hv">2</div><div class="hb" style="--h:12%"></div><div class="hl">17</div></div></div><p class="note">Horizontal axis: versions on one option. Bar height: number of options.</p></div>
+      <div><h3>Versions pushed by role</h3><div class="tbl"><table><thead><tr><th>Role</th><th>Versions</th><th>Share</th></tr></thead><tbody><tr><td>Creatives</td><td>644</td><td>86%</td></tr><tr><td>Leads</td><td>108</td><td>14%</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wall sm"><div class="wimg" data-px="-.04"><img src="img/d2.jpg" width="1600" height="679" alt="DSG" style="object-position:72% 0%" decoding="async"></div></section>
+<section class="sec" id="clientlog">
+  <div class="in">
+    <div class="rv"><div class="eyebrow">Briefing updates sent by the client</div><h2>22 updates, Oct 2 to Nov 4</h2>
+    <p class="lead">Updates to the brief that reached the image work, grouped by type: SKU references, garment details, product design and other direction. Small previews show the files the client sent.</p></div>
+    <div class="lgf"><button type="button" data-f="all" aria-pressed="true">All (22)</button><button type="button" data-f="SKU" aria-pressed="false">SKU updates (3)</button><button type="button" data-f="Garment" aria-pressed="false">Garment briefing (4)</button><button type="button" data-f="Product" aria-pressed="false">Product design (6)</button><button type="button" data-f="Other" aria-pressed="false">Other updates (9)</button></div>
+    <ul class="lgl"><li class="lg" data-c="Other"><div class="ld">Oct 2</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>DSG · Shot 32</span></div><p>DSG shot 32 feels too distorted; DKS asks for another regeneration, pushing it to Batch 2, or reverting to the original Batch 1 image.</p></div></li><li class="lg" data-c="Other"><div class="ld">Oct 6</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>DSG · Shot 32</span></div><p>DKS decided to move forward with image 01-77-00 1 from Batch 1 for DSG 32 (confirmed again on Oct 7 as the correct image).</p></div></li><li class="lg" data-c="Other"><div class="ld">Oct 6</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>Calia Golf · Shot 8</span></div><p>DKS selected option C as the background from the extra generations provided on Batch 1.</p></div></li><li class="lg" data-c="Other"><div class="ld">Oct 6</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>Calia Golf · Shot 9</span></div><p>Image D chosen as the second option for Calia Golf shot 9, from the 3 shortlisted options.</p></div></li><li class="lg" data-c="Other"><div class="ld">Oct 6</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>Calia · Shot 20</span></div><p>DKS updated the aspect ratio generation requirements, and the sitting version needs to be selected.</p></div></li><li class="lg" data-c="Garment"><div class="ld">Oct 9</div><div class="lb"><div class="lt"><span class="cp c-Garment">Garment briefing</span><span class=lm>Walter Hagen · Shot 44</span></div><p>A comment asking for a different (dropped) hat on shot 44 was withdrawn; keep the hat as is.</p></div></li><li class="lg" data-c="Product"><div class="ld">Oct 12</div><div class="lb"><div class="lt"><span class="cp c-Product">Product design</span></div><p>Shoes should have their laces tied across the images. Some shoe types do not need it, but most do; untied laces read as AI-generated.</p></div></li><li class="lg" data-c="SKU"><div class="ld">Oct 13</div><div class="lb"><div class="lt"><span class="cp c-SKU">SKU update</span><span class=lm>DSG · Shot 39</span></div><p>DKS note changes footwear from SKU BBLC_Black-Black to a DSG cleat; DKS to supply the cleat reference (only one reference exists, an .eps file).</p></div></li><li class="lg" data-c="Product"><div class="ld">Oct 13</div><div class="lb"><div class="lt"><span class="cp c-Product">Product design</span><span class=lm>DSG · Shot 42</span></div><p>A note asked to reduce the print scale on the DSG swim top by 50%. We asked whether this means both dimensions, since the SKU reference is the benchmark; clarification pending.</p></div></li><li class="lg" data-c="Other"><div class="ld">Oct 14</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>Calia · Shots 14, 13 to 19</span></div><p>DKS wants the lighting of Calia shot 14 applied to all Calia studio shots; we will test and share for approval.</p></div></li><li class="lg" data-c="Product"><div class="ld">Oct 15</div><div class="lb"><div class="lt"><span class="cp c-Product">Product design</span><span class=lm>DSG · Shot 34B</span></div><p>DKS sent screenshots showing the inner leg seam of the blue leggings (SKU DAW25300_CruisingBlue) as reference.</p><div class=th><img src="img/t_d86a38ea.jpg" alt="Client file for this update" loading="lazy"></div></div></li><li class="lg" data-c="SKU"><div class="ld">Oct 15</div><div class="lb"><div class="lt"><span class="cp c-SKU">SKU update</span><span class=lm>DSG · Shots 36, 38, 39</span></div><p>Shot 36 short is style DAM160 5-inch 2-in-1 Run Short; shot 38 is not a 2-in-1 short; shot 39 is a hoodie.</p><div class=th><img src="img/t_971d722f.jpg" alt="Client file for this update" loading="lazy"></div></div></li><li class="lg" data-c="Garment"><div class="ld">Oct 15</div><div class="lb"><div class="lt"><span class="cp c-Garment">Garment briefing</span><span class=lm>DSG · Shot 40</span></div><p>Shoes must be tied only when the top of the shoe is visible; if pants cover it, no change (applies to shot 40).</p></div></li><li class="lg" data-c="Other"><div class="ld">Oct 15</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>Walter Hagen · Shot 4</span></div><p>Remove the third image on shot 4 (Group-Option2 v6); proceed with images 1 and 2.</p></div></li><li class="lg" data-c="SKU"><div class="ld">Oct 16</div><div class="lb"><div class="lt"><span class="cp c-SKU">SKU update</span><span class=lm>Calia · Shot 15</span></div><p>Use the updated sweatshirt reference image supplied in the feedback rather than the original SKU image.</p><div class=th><img src="img/t_cd47e66d.jpg" alt="Client file for this update" loading="lazy"></div></div></li><li class="lg" data-c="Product"><div class="ld">Oct 16</div><div class="lb"><div class="lt"><span class="cp c-Product">Product design</span><span class=lm>DSG · Shot 42</span></div><p>Striping on the top should follow the CAD, not the mannequin shot, because the product changed; CAD attached.</p></div></li><li class="lg" data-c="Other"><div class="ld">Oct 16</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>Calia · Shots 13 to 19</span></div><p>Detailed per-shot lighting notes for Calia studio shots (e.g. magenta cast, catch lights in eyes, softer shadows, brighter for white hat).</p></div></li><li class="lg" data-c="Garment"><div class="ld">Oct 20</div><div class="lb"><div class="lt"><span class="cp c-Garment">Garment briefing</span><span class=lm>Calia Swim · Shot 23</span></div><p>Both options of shot 23 need the swimsuit reworked to be ribbed like shot 21, per the attached CAD; DKS asked about timing and cost.</p><div class=th><img src="img/t_88fb2bd7.jpg" alt="Client file for this update" loading="lazy"></div></div></li><li class="lg" data-c="Product"><div class="ld">Oct 21</div><div class="lb"><div class="lt"><span class="cp c-Product">Product design</span><span class=lm>DSG</span></div><p>DKS updated the DSG Batch 3 notes with four new reference images.</p><div class=th><img src="img/t_bb87f5aa.jpg" alt="Client file for this update" loading="lazy"></div></div></li><li class="lg" data-c="Product"><div class="ld">Oct 21</div><div class="lb"><div class="lt"><span class="cp c-Product">Product design</span><span class=lm>Calia Swim · Shot 22</span></div><p>DKS supplied the fabric swatch referenced in the notes for shot 22.</p><div class=th><img src="img/t_a6def1ae.jpg" alt="Client file for this update" loading="lazy"></div></div></li><li class="lg" data-c="Garment"><div class="ld">Nov 2</div><div class="lb"><div class="lt"><span class="cp c-Garment">Garment briefing</span><span class=lm>DSG · Shot 34B</span></div><p>Disregard the stripe note on shot 34B; the white top only needs to match the provided reference images.</p></div></li><li class="lg" data-c="Other"><div class="ld">Nov 4</div><div class="lb"><div class="lt"><span class="cp c-Other">Other update</span><span class=lm>DSG · Shot 36</span></div><p>DKS asked to include the avatar&#x27;s full head in shot 36 option 2 and requested time and budget impact. No final decision yet; we confirmed the image can be expanded.</p></div></li></ul>
+    <p class="note">Thumbnails show the files the client attached to the project chat where they could be matched to an update. Updates without a thumbnail had no image attached or the file could not be retrieved.</p>
+  </div>
+</section>
+
+<section class="end"><div class="in rv" style="margin-bottom:36px"><div class="eyebrow">Selected by the team</div><h2>The team’s shortlist</h2></div><div class="mq"><div class="trk"><figure><img src="img/p/p21.jpg" width="896" height="1600" alt="Calia Swim shot 22, Option 1" decoding="async"><figcaption>Calia Swim · 22 · Option 1</figcaption></figure><figure><img src="img/p/p32.jpg" width="1195" height="1600" alt="VRST shot 28, Option 2" decoding="async"><figcaption>VRST · 28 · Option 2</figcaption></figure><figure><img src="img/p/p07.jpg" width="1600" height="1289" alt="Calia Golf shot 9, Option 2" decoding="async"><figcaption>Calia Golf · 9 · Option 2</figcaption></figure><figure><img src="img/p/p37.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 1" decoding="async"><figcaption>DSG · 34A · Option 1</figcaption></figure><figure><img src="img/p/p01.jpg" width="893" height="1600" alt="Walter Hagen shot 5, Option 2" decoding="async"><figcaption>Walter Hagen · 5 · Option 2</figcaption></figure><figure><img src="img/p/p21.jpg" width="896" height="1600" alt="Calia Swim shot 22, Option 1" decoding="async"><figcaption>Calia Swim · 22 · Option 1</figcaption></figure><figure><img src="img/p/p32.jpg" width="1195" height="1600" alt="VRST shot 28, Option 2" decoding="async"><figcaption>VRST · 28 · Option 2</figcaption></figure><figure><img src="img/p/p07.jpg" width="1600" height="1289" alt="Calia Golf shot 9, Option 2" decoding="async"><figcaption>Calia Golf · 9 · Option 2</figcaption></figure><figure><img src="img/p/p37.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 1" decoding="async"><figcaption>DSG · 34A · Option 1</figcaption></figure><figure><img src="img/p/p01.jpg" width="893" height="1600" alt="Walter Hagen shot 5, Option 2" decoding="async"><figcaption>Walter Hagen · 5 · Option 2</figcaption></figure><figure><img src="img/p/p21.jpg" width="896" height="1600" alt="Calia Swim shot 22, Option 1" decoding="async"><figcaption>Calia Swim · 22 · Option 1</figcaption></figure><figure><img src="img/p/p32.jpg" width="1195" height="1600" alt="VRST shot 28, Option 2" decoding="async"><figcaption>VRST · 28 · Option 2</figcaption></figure><figure><img src="img/p/p07.jpg" width="1600" height="1289" alt="Calia Golf shot 9, Option 2" decoding="async"><figcaption>Calia Golf · 9 · Option 2</figcaption></figure><figure><img src="img/p/p37.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 1" decoding="async"><figcaption>DSG · 34A · Option 1</figcaption></figure><figure><img src="img/p/p01.jpg" width="893" height="1600" alt="Walter Hagen shot 5, Option 2" decoding="async"><figcaption>Walter Hagen · 5 · Option 2</figcaption></figure><figure><img src="img/p/p21.jpg" width="896" height="1600" alt="Calia Swim shot 22, Option 1" decoding="async"><figcaption>Calia Swim · 22 · Option 1</figcaption></figure><figure><img src="img/p/p32.jpg" width="1195" height="1600" alt="VRST shot 28, Option 2" decoding="async"><figcaption>VRST · 28 · Option 2</figcaption></figure><figure><img src="img/p/p07.jpg" width="1600" height="1289" alt="Calia Golf shot 9, Option 2" decoding="async"><figcaption>Calia Golf · 9 · Option 2</figcaption></figure><figure><img src="img/p/p37.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 1" decoding="async"><figcaption>DSG · 34A · Option 1</figcaption></figure><figure><img src="img/p/p01.jpg" width="893" height="1600" alt="Walter Hagen shot 5, Option 2" decoding="async"><figcaption>Walter Hagen · 5 · Option 2</figcaption></figure></div></div><div class="mq rev"><div class="trk"><figure><img src="img/p/p43.jpg" width="896" height="1600" alt="Calia Golf shot 8, Option 1" decoding="async"><figcaption>Calia Golf · 8 · Option 1</figcaption></figure><figure><img src="img/p/p28.jpg" width="1600" height="1195" alt="VRST shot 25, Option 1" decoding="async"><figcaption>VRST · 25 · Option 1</figcaption></figure><figure><img src="img/p/p22.jpg" width="893" height="1600" alt="Calia Swim shot 22, Option 2" decoding="async"><figcaption>Calia Swim · 22 · Option 2</figcaption></figure><figure><img src="img/p/p26.jpg" width="1600" height="679" alt="Calia Swim shot 24, Option 2" decoding="async"><figcaption>Calia Swim · 24 · Option 2</figcaption></figure><figure><img src="img/p/p38.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 2" decoding="async"><figcaption>DSG · 34A · Option 2</figcaption></figure><figure><img src="img/p/p44.jpg" width="1195" height="1600" alt="Walter Hagen shot 1, Option 1" decoding="async"><figcaption>Walter Hagen · 1 · Option 1</figcaption></figure><figure><img src="img/p/p43.jpg" width="896" height="1600" alt="Calia Golf shot 8, Option 1" decoding="async"><figcaption>Calia Golf · 8 · Option 1</figcaption></figure><figure><img src="img/p/p28.jpg" width="1600" height="1195" alt="VRST shot 25, Option 1" decoding="async"><figcaption>VRST · 25 · Option 1</figcaption></figure><figure><img src="img/p/p22.jpg" width="893" height="1600" alt="Calia Swim shot 22, Option 2" decoding="async"><figcaption>Calia Swim · 22 · Option 2</figcaption></figure><figure><img src="img/p/p26.jpg" width="1600" height="679" alt="Calia Swim shot 24, Option 2" decoding="async"><figcaption>Calia Swim · 24 · Option 2</figcaption></figure><figure><img src="img/p/p38.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 2" decoding="async"><figcaption>DSG · 34A · Option 2</figcaption></figure><figure><img src="img/p/p44.jpg" width="1195" height="1600" alt="Walter Hagen shot 1, Option 1" decoding="async"><figcaption>Walter Hagen · 1 · Option 1</figcaption></figure><figure><img src="img/p/p43.jpg" width="896" height="1600" alt="Calia Golf shot 8, Option 1" decoding="async"><figcaption>Calia Golf · 8 · Option 1</figcaption></figure><figure><img src="img/p/p28.jpg" width="1600" height="1195" alt="VRST shot 25, Option 1" decoding="async"><figcaption>VRST · 25 · Option 1</figcaption></figure><figure><img src="img/p/p22.jpg" width="893" height="1600" alt="Calia Swim shot 22, Option 2" decoding="async"><figcaption>Calia Swim · 22 · Option 2</figcaption></figure><figure><img src="img/p/p26.jpg" width="1600" height="679" alt="Calia Swim shot 24, Option 2" decoding="async"><figcaption>Calia Swim · 24 · Option 2</figcaption></figure><figure><img src="img/p/p38.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 2" decoding="async"><figcaption>DSG · 34A · Option 2</figcaption></figure><figure><img src="img/p/p44.jpg" width="1195" height="1600" alt="Walter Hagen shot 1, Option 1" decoding="async"><figcaption>Walter Hagen · 1 · Option 1</figcaption></figure><figure><img src="img/p/p43.jpg" width="896" height="1600" alt="Calia Golf shot 8, Option 1" decoding="async"><figcaption>Calia Golf · 8 · Option 1</figcaption></figure><figure><img src="img/p/p28.jpg" width="1600" height="1195" alt="VRST shot 25, Option 1" decoding="async"><figcaption>VRST · 25 · Option 1</figcaption></figure><figure><img src="img/p/p22.jpg" width="893" height="1600" alt="Calia Swim shot 22, Option 2" decoding="async"><figcaption>Calia Swim · 22 · Option 2</figcaption></figure><figure><img src="img/p/p26.jpg" width="1600" height="679" alt="Calia Swim shot 24, Option 2" decoding="async"><figcaption>Calia Swim · 24 · Option 2</figcaption></figure><figure><img src="img/p/p38.jpg" width="1600" height="1195" alt="DSG shot 34a, Option 2" decoding="async"><figcaption>DSG · 34A · Option 2</figcaption></figure><figure><img src="img/p/p44.jpg" width="1195" height="1600" alt="Walter Hagen shot 1, Option 1" decoding="async"><figcaption>Walter Hagen · 1 · Option 1</figcaption></figure></div></div></section>
+<section class="endv" aria-label="Closing film"><video muted loop playsinline preload="metadata" poster="img/end_poster.jpg"><source src="vid/the-end.mp4" type="video/mp4"></video></section>
+
+<section class="sec band" id="next"><div class="in">
+  <div class="rv"><div class="eyebrow">Next quarter</div><h2>Learnings for next quarter</h2>
+  <p class="lead">Next quarter will focus on increasing garment fidelity in the earlier rounds, reducing the QC lift on the DKS side, and moving faster into the upscale and post-production stages.</p></div>
+  <div class="fl"><div class="phl">Setup</div><div class="nw"><div class="nd hth rv new"><span class="no">1</span><figure class="th2" style="--ar:3/4"><div class="thb"><img src="img/th/pers.gif" alt="Marisol · avatar exploration" width="300" decoding="async"></div><figcaption>Marisol · avatar exploration</figcaption></figure><div class="nt"><h4>Avatar persona generation stage<span class="tag">Simplified next quarter</span></h4><p>This quarter we built 17 avatars across Calia and DSG, from 28 concepts in about 2.5 rounds. Most options sat a little away from the avatar brief, so selection took more looking than it should have.</p><div class="br"><div><b>What we saw</b>The brief reached generation as a description, so options drifted on build, ethnic mix and age. Choosing meant comparing faces by taste instead of checking them against the brief.</div><div><b>What we change</b>We turn the brief into a fixed avatar sheet before any generation. Every option is checked against it internally, and only the ones that match reach DKS.</div></div><p style="margin-top:18px">The sheet locks, for each avatar:</p><div class="chips"><span>Build and relative height</span><span>Ethnic mix</span><span>Age range</span><span>Grooming</span><span>Presence and expression</span><span>Styling and brand fit</span><span>Rules for minor characters</span></div><div class="br" style="grid-template-columns:1fr;margin-top:22px"><div><b>The Memorable System</b>We also add details to every avatar that make each one unique: a personality plus one or two signature marks, such as a mole, freckles, a small scar or a gap in the smile. These traits are built to be remembered by people, and they anchor identity across every generation, so the avatar stays the same person from shot to shot. We will expand on this system in future quarters.</div></div><p style="margin-top:18px">DKS then chooses from a shortlist of three per avatar, each with a short note on how it meets the brief. Fewer options means a faster decision, and the chosen avatar becomes the reference for the try-ons in the next steps.</p><p><strong>Key learning: swimwear, specific models and camera angles needed an adjusted prompting structure.</strong> Shots triggered false flags in model filters and locked generations on some model, outfit &amp; camera angle combinations. After R&amp;D on prompt structure, we generate without blocks, and that efficiency carries into next quarter.</p></div></div><div class=ar></div></div><div class="phl"></div><div class="nw"><div class="nd hth rv"><span class="no">2</span><figure class="th2" style="--ar:4/5"><div class="thb"><img src="img/th/asset0.jpg" alt="Marisol · angles and anchor points" width="300" decoding="async"><img src="img/th/asset1.jpg" alt="Marisol · angles and anchor points" width="300" decoding="async" loading="lazy"><img src="img/th/asset2.jpg" alt="Marisol · angles and anchor points" width="300" decoding="async" loading="lazy"><img src="img/th/asset3.jpg" alt="Marisol · angles and anchor points" width="300" decoding="async" loading="lazy"><img src="img/th/asset4.jpg" alt="Marisol · angles and anchor points" width="300" decoding="async" loading="lazy"><img src="img/th/asset5.jpg" alt="Marisol · angles and anchor points" width="300" decoding="async" loading="lazy"><img src="img/th/asset6.jpg" alt="Marisol · angles and anchor points" width="300" decoding="async" loading="lazy"></div><figcaption>Marisol · angles and anchor points</figcaption></figure><div class="nt"><h4>Avatar production assets</h4><p>We expand the selected character: beauty marks, head turnarounds and body turnarounds, so every angle and model anchor point is defined before we move on to the try-on stage.</p></div></div><div class=ar></div></div><div class="phl"></div><div class="nw"><div class="nd rv new"><span class="no">3</span><h4>SKU garment detail alignment<span class="tag">New next quarter</span></h4><p>Manufacturing details and specific names for stitching patterns and design elements will increase garment fidelity in next quarter’s project.</p><div class="br"><div><b>DKS has the documents</b>We process that information.</div><div><b>DKS does not have them</b>Our team reviews the SKU images and classifies every stitch and the garment information.</div></div></div><div class=ar></div></div><div class="phl"></div><div class="nw"><div class="nd hth rv new"><span class="no">4</span><figure class="th2" style="--ar:9/16"><div class="thb"><img src="img/th/tryon0.jpg" alt="Marisol · try-on" width="300" decoding="async"><img src="img/th/tryon1.jpg" alt="Marisol · try-on" width="300" decoding="async" loading="lazy"><img src="img/th/tryon2.jpg" alt="Marisol · try-on" width="300" decoding="async" loading="lazy"><img src="img/th/tryon3.jpg" alt="Marisol · try-on" width="300" decoding="async" loading="lazy"></div><figcaption>Marisol · try-on</figcaption></figure><div class="nt"><h4>Character garment try-on stage<span class="tag">New next quarter</span></h4><p>On the next iteration, we will share these try-ons with the team so they can align on garment fit, layering and the characters themselves. The try-ons then become the source of truth and a QC tool for the Superside QC team.</p></div></div><div class=ar></div></div><div class="phl">Generation</div><div class="nw"><div class="nd hth rv"><span class="no">5</span><figure class="th2" style="--ar:9/16"><div class="thb"><img src="img/th/gen0.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async"><img src="img/th/gen1.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen2.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen3.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen4.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen5.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen6.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen7.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen8.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"><img src="img/th/gen9.jpg" alt="Calia Golf · generation rounds" width="300" decoding="async" loading="lazy"></div><figcaption>Calia Golf · generation rounds</figcaption></figure><div class="nt"><h4>Image generation rounds</h4><p>Next quarter we aim to align further on brand direction. From the alternatives we provide, DKS can choose the options they like that do not need extra iteration stages, which moves us faster into the upscale stage.</p></div></div><div class=ar></div></div><div class="phl"></div><div class="nw"><div class="nd hth rv"><span class="no">6</span><figure class="th2" style="--ar:9/16"><div class="thb"><img src="img/th/g8_v1.jpg" alt="Calia Golf 8 · V1" width="300" decoding="async"></div><figcaption>Calia Golf 8 · V1</figcaption></figure><div class="nt"><h4>Shot approval</h4></div></div><div class=ar></div></div><div class="phl">Finishing</div><div class="nw"><div class="nd hth rv new"><span class="no">7</span><figure class="th2" style="--ar:9/16"><div class="thb"><img src="img/th/g8_v1.jpg" alt="Calia Golf 8 · V1 to V7" width="300" decoding="async"><img src="img/th/g8_v7.jpg" alt="Calia Golf 8 · V1 to V7" width="300" decoding="async" loading="lazy"><span class="thc2" data-l="V1,V7">V1</span></div><figcaption>Calia Golf 8 · V1 to V7</figcaption></figure><div class="nt"><h4>Post-production<span class="tag">New next quarter</span></h4><p>Next quarter, we will move into the upscale stage as soon as DKS feedback aligns with the requirements to do so. Prioritizing shots that do not need added post-production comments lets us start earlier and further optimizes project timing.</p></div></div><div class=ar></div></div><div class="phl"></div><div class="nw"><div class="nd rv new"><span class="no">8</span><h4>Upscale stage<span class="tag">New next quarter</span></h4><p>Deliverables split into two branches:</p><div class="br"><div><b>Straight to the upscale stage</b>Images that are fully approved, or whose feedback can be actioned at the upscale stage.</div><div><b>Image regenerations</b>Images whose feedback calls for a higher-impact change go back to generation.</div></div><p style="margin-top:18px">Branching deliverables to action higher-impact feedback notes has an impact on timing, so it has to be managed with caution, case by case.</p></div><div class=ar></div></div><div class="phl"></div><div class="nw"><div class="nd rv"><span class="no">9</span><h4>Final post-production and upscale</h4><p>The learnings from this quarter show that shot complexity is a combination of:</p><div class="chips"><span>Character count</span><span>Prop count</span><span>Garment pattern complexity and specificity</span></div><p style="margin-top:18px">To optimize resources and avoid production spikes, we want to spread shots across batches, taking into account the complexity lift of each asset, so the production effort stays consistent throughout the execution window.</p></div></div></div>
+</div></section>
+<section class="disc" id="discussion"><div class="in">
+  <div class="rv"><div class="eyebrow">Let's talk</div><h2 class="disp">Open <em>discussion</em></h2></div>
+  <div class="dq" id="dq">
+    <button type="button" class="dc" aria-pressed="false"><span class="dn">1</span><span class="dt">What worked best for your team working with us this quarter?</span></button>
+    <button type="button" class="dc" aria-pressed="false"><span class="dn">2</span><span class="dt">Where did the review and feedback process cost your team the most time?</span></button>
+    <button type="button" class="dc" aria-pressed="false"><span class="dn">3</span><span class="dw"><span class="dt">What is changing on your side next quarter that we should plan around?</span><span class="dd"><span><i><b>Think about</b>products, seasons, team, approval process</i></span></span></span></button>
+    <button type="button" class="dc" aria-pressed="false"><span class="dn">4</span><span class="dw"><span class="dt">Where do you have room to adjust timing and reorganize batching, and which timings are locked and should dictate the coordination of the rest of the planning?</span><span class="dd"><span><i><b>Think about</b>shot plan timing, batching, review windows</i></span></span></span></button>
+    <button type="button" class="dc" aria-pressed="false"><span class="dn">5</span><span class="dw"><span class="dt">Which were your favorite shots and avatars from the last campaign, and what made them stand out?</span><span class="dd"><span><i><b>Think about</b>the avatar, the outfit, the setting, the camera angle</i></span></span></span></button>
+  </div>
+  <p class="dhint">Select a question to focus on it. Press 1 to 5 on the keyboard, or Esc to reset.</p>
+</div></section>
+<footer class="endf"><div class="egal"><div class="esl" style="--l:-0.120;--op:50% 5%"><img loading="lazy" src="img/w0.jpg" width="2400" height="1339" alt="Campaign image" class="" decoding="async"></div><div class="esl" style="--l:-0.083;--op:47% 0%"><img loading="lazy" src="img/c3.jpg" width="1600" height="893" alt="Campaign image" class="" decoding="async"></div><div class="esl" style="--l:-0.170;--op:55% 10%"><img loading="lazy" src="img/r10.jpg" width="1600" height="1289" alt="Campaign image" class="" decoding="async"></div><div class="esl" style="--l:-0.170;--op:55% 5%"><img loading="lazy" src="img/c4.jpg" width="1600" height="893" alt="Campaign image" class="" decoding="async"></div><div class="esl" style="--l:-0.157;--op:53% 10%"><img loading="lazy" src="img/r13.jpg" width="1600" height="1195" alt="Campaign image" class="" decoding="async"></div><div class="esl" style="--l:-0.170;--op:64% 10%"><img loading="lazy" src="img/d1.jpg" width="1600" height="1195" alt="Campaign image" class="" decoding="async"></div></div><div class="scrim2"></div><div class="in"><div class="disp">Thank you.</div>Signage Images Q1 · Dick's Sporting Goods · Aug 17 to Nov 11, 2026. Team members are shown by role.</div></footer>
+
+<script>
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var WK=[{"d": "Aug 17", "v": {"Creatives": 0, "Leads": 0, "QC team": 0, "Production": 1, "Support": 0}}, {"d": "Aug 24", "v": {"Creatives": 0, "Leads": 0, "QC team": 0, "Production": 0, "Support": 0}}, {"d": "Aug 31", "v": {"Creatives": 4, "Leads": 18, "QC team": 0, "Production": 8, "Support": 0}}, {"d": "Sep 7", "v": {"Creatives": 2, "Leads": 11, "QC team": 0, "Production": 4, "Support": 0}}, {"d": "Sep 14", "v": {"Creatives": 22, "Leads": 38, "QC team": 0, "Production": 12, "Support": 0}}, {"d": "Sep 21", "v": {"Creatives": 140, "Leads": 45, "QC team": 4, "Production": 11, "Support": 0}}, {"d": "Sep 28", "v": {"Creatives": 148, "Leads": 25, "QC team": 6, "Production": 24, "Support": 0}}, {"d": "Oct 5", "v": {"Creatives": 140, "Leads": 52, "QC team": 14, "Production": 27, "Support": 0}}, {"d": "Oct 12", "v": {"Creatives": 162, "Leads": 43, "QC team": 16, "Production": 22, "Support": 0}}, {"d": "Oct 19", "v": {"Creatives": 149, "Leads": 53, "QC team": 25, "Production": 23, "Support": 1}}, {"d": "Oct 26", "v": {"Creatives": 185, "Leads": 109, "QC team": 9, "Production": 28, "Support": 0}}, {"d": "Nov 2", "v": {"Creatives": 176, "Leads": 48, "QC team": 10, "Production": 22, "Support": 0}}, {"d": "Nov 9", "v": {"Creatives": 28, "Leads": 0, "QC team": 3, "Production": 4, "Support": 0}}],RC={"Creatives": "#d8ff84", "Leads": "#f7f9f2", "QC team": "#7fd6c2", "Production": "#8fb8ff", "Support": "#9aa8a4"},MXW=331,FILM=[["Calia Golf", "9", "Option 1", 6, ["", "", "", "", "", ""], [1, 2, 3, 4, 5, 6]], ["VRST", "29", "Option 2", 6, ["Oct 8", "Oct 13", "Oct 21", "Oct 28", "Oct 29"], [1, 3, 4, 5, 6]]];
+// chart build
+(function(){var ch=document.getElementById('chart'),g=ch.querySelector('.grid'),top=Math.ceil(MXW*1.05/100)*100,ord=['Creatives','Leads','QC team','Production','Support'];
+for(var t=0;t<=top;t+=100){var d=document.createElement('div');d.style.bottom=(t/top*100)+'%';d.style.borderTop=t?'':'none';d.innerHTML='<span>'+t+'</span>';d.style.top='auto';g.appendChild(d)}
+g.querySelectorAll('div').forEach(function(d){d.style.position='absolute'});
+WK.forEach(function(w,i){var c=document.createElement('div');c.className='col';
+ ord.forEach(function(r){var v=w.v[r];if(!v)return;var s=document.createElement('div');s.className='seg';s.style.background=RC[r];s.style.setProperty('--h',(v/top*100)+'%');s.title=w.d+': '+r+' '+v+' h';c.appendChild(s)});
+ if(i%2==0){var l=document.createElement('div');l.className='lab';l.textContent=w.d;c.appendChild(l)}
+ ch.appendChild(c)})})();
+// counters: ease-out with a soft landing
+function ease(t){return 1-Math.pow(1-t,4)}
+function fmt(n,f){n=Math.round(n);return f?n.toLocaleString('en-US'):String(n)}
+function count(el){var to=+el.dataset.to,f=el.dataset.fmt,t0=null,dur=1900;if(RM){return}
+ function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);el.textContent=fmt(to*ease(p),f);if(p<1)requestAnimationFrame(step)}
+ el.textContent=fmt(0,f);requestAnimationFrame(step)}
+// reveal + triggers
+var vh=window.innerHeight;
+document.querySelectorAll('.rv').forEach(function(el){var r=el.getBoundingClientRect();if(r.top>vh*.95&&!RM)el.classList.add('pre')});
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
+ el.classList.remove('pre');el.classList.add('on');el.querySelectorAll('.cnt').forEach(count);if(el.classList.contains('cnt'))count(el)})},{threshold:.25}):null;
+if(io){document.querySelectorAll('.rv,.chart,.ff,.hist,#roles,.brand .bs,.wall .bs').forEach(function(el){io.observe(el)});}
+else{document.querySelectorAll('.chart,.ff,.hist,#roles').forEach(function(el){el.classList.add('on')})}
+// videos play in view
+var vio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!RM){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.3}):null;
+if(vio)document.querySelectorAll('video').forEach(function(v){vio.observe(v)});
+// marquee: continuous, never paused by hover, window size or scroll position
+(function(){var rows=[].slice.call(document.querySelectorAll('.mq .trk'));if(!rows.length||RM)return;
+var S=[46,38],pos=rows.map(function(){return 0}),last=0;
+function step(t){var dt=last?Math.min(.1,(t-last)/1000):0;last=t;
+ rows.forEach(function(trk,i){var half=trk.scrollWidth/2;if(!half)return;var dir=trk.parentNode.classList.contains('rev')?-1:1;
+  pos[i]=(pos[i]+dir*S[i%2]*dt)%half;if(pos[i]<0)pos[i]+=half;trk.style.transform='translate3d('+(-pos[i]).toFixed(2)+'px,0,0)'});
+ requestAnimationFrame(step)}
+requestAnimationFrame(step)})();
+// parallax
+var px=[].slice.call(document.querySelectorAll('[data-px]')),tick=false;
+function par(){tick=false;if(RM)return;var h=window.innerHeight;px.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>h+200)return;var c=(r.top+r.height/2-h/2);el.style.transform='translate3d(0,'+(c*parseFloat(el.dataset.px)*-1).toFixed(1)+'px,0)'})}
+// iteration film
+var FJ=[["Calia Golf", "9", "Option 1", 6, ["", "", "", "", "", ""], [1, 2, 3, 4, 5, 6]], ["VRST", "29", "Option 2", 6, ["Oct 8", "Oct 13", "Oct 21", "Oct 28", "Oct 29"], [1, 3, 4, 5, 6]]];var film=document.getElementById('film'),ftrack=document.getElementById('ftrack'),fst=[].slice.call(ftrack.children);
+fst.forEach(function(st,i){var tp=st.querySelector('.tape'),n=FJ[i][4].length;for(var k=0;k<n;k++)tp.appendChild(document.createElement('i'))});
+function ez(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function filmUpd(){var r=film.getBoundingClientRect(),h=window.innerHeight,N=FJ.length,p=Math.min(Math.max(-r.top/(r.height-h),0),.99999),u=p*N,s=Math.min(N-1,Math.floor(u)),q=u-s,tot=FJ[s][4].length,v=Math.max(1,Math.min(tot,1+Math.floor(Math.min(q/.62,1)*tot)));
+ var tr=(s<N-1&&q>.8)?ez((q-.8)/.2):0;ftrack.style.transform='translate3d(0,'+(-(s+tr)*h)+'px,0)';
+ fst.forEach(function(st,i){var n=FJ[i][4].length,c=i<s?n:i>s?1:v,rv=FJ[i][5][c-1];st.querySelector('.fnum').textContent=rv;st.querySelector('.of').firstChild.textContent=(rv===1?'version':'versions')+' on this option, ';var f=st.querySelectorAll('img.fv');for(var j=0;j<f.length;j++)f[j].classList.toggle('on',j===c-1);var vc=st.querySelector('.vchip');vc.firstChild.textContent='V'+rv;vc.lastChild.textContent=FJ[i][4][c-1]||'';var ti=st.querySelector('.tape').children;for(var j=0;j<ti.length;j++)ti[j].classList.toggle('on',j<c)})}
+// before/after
+document.querySelectorAll('.cmpbox').forEach(function(box){var rg=box.querySelector('input');function set(x){box.style.setProperty('--x',x+'%');var W=box.clientWidth,px=x/100*W,l=box.querySelector('.tg.l'),r=box.querySelector('.tg.r');if(l){var a=l.offsetLeft,w=l.offsetWidth;l.style.opacity=Math.max(0,Math.min(1,(px-a)/w))}if(r){var b=r.offsetLeft,v=r.offsetWidth;r.style.opacity=Math.max(0,Math.min(1,(b+v-px)/v))}}
+rg.addEventListener('input',function(){set(rg.value)});set(50);
+var done=false;if(io&&!RM){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;var t0=null;(function a(t){if(t0===null)t0=t;var k=(t-t0)/1800;if(k>=1){rg.value=50;set(50);return}var x=50+Math.sin(k*Math.PI*2)*(1-k)*28;rg.value=x;set(x);requestAnimationFrame(a)})(performance.now())}})},{threshold:.5});o.observe(box)}});
+function onScroll(){if(!tick){tick=true;requestAnimationFrame(function(){par();filmUpd();focusPull()})}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);par();filmUpd();addEventListener('resize',function(){document.querySelectorAll('.cmpbox input').forEach(function(i){i.dispatchEvent(new Event('input'))})});
+// hero slideshow
+(function(){var sl=[].slice.call(document.querySelectorAll('.esl'));if(sl.length<2)return;var k=0;
+function show(n){var o=sl[k];if(n!==k){o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},2000)}k=n;sl[n].classList.remove('out');sl[n].classList.add('on')}
+sl[0].classList.add('on');if(!RM)setInterval(function(){show((k+1)%sl.length)},5600)})();
+(function(){var sl=[].slice.call(document.querySelectorAll('.sl')),d=document.getElementById('dots');if(!sl.length)return;sl.forEach(function(){d.appendChild(document.createElement('i'))});var di=[].slice.call(d.children),k=0;
+function show(n){var o=sl[k];if(n!==k){o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},2000)}k=n;sl[n].classList.remove('out');sl.forEach(function(s,i){if(i===n)s.classList.add('on')});di.forEach(function(x,i){x.classList.toggle('on',i===n)})}
+show(0);if(!RM&&sl.length>1)setInterval(function(){show((k+1)%sl.length)},5600)})();
+// loupe: 50% view of the original plate. The plate is pre-scaled to 50% and cut into 512 px tiles,
+// drawn 1:1 at whole-pixel positions, so the browser never resamples and tile edges cannot drift.
+(function(){var lp=document.getElementById('lp');if(!lp)return;
+var PL=[{w:8332,h:3534,d:'tiles50/',fx:.4155,fy:.626},{w:7237,h:3070,d:'tiles50w/',fx:.5,fy:.46}],V=0,PW=PL[0].w,PH=PL[0].h,DIR=PL[0].d,T=512,box=lp.querySelector('.lpimg'),im=box.querySelector('img.cal'),ret=document.getElementById('ret'),lens=document.getElementById('lens'),cv=document.getElementById('lc'),cx=cv.getContext('2d',{alpha:false}),cache={},
+tx=PW*PL[0].fx,ty=PH*PL[0].fy,cx0=tx,cy0=ty,raf=0,hov=false,sel=false,vis=false,tm=0;
+function size(){var dpr=Math.min(window.devicePixelRatio||1,2),w=Math.round(lens.getBoundingClientRect().width*dpr)||640;if(cv.width!==w){cv.width=w;cv.height=w}return w}
+function tile(x,y){var k=DIR+x+'_'+y,t=cache[k];if(t)return t.ok?t:null;t=cache[k]=new Image();t.onload=function(){t.ok=true;draw()};t.src=DIR+x+'_'+y+'.jpg';return null}
+function draw(){var s=size(),sx=Math.round(cx0-s/2),sy=Math.round(cy0-s/2);cx.imageSmoothingEnabled=false;cx.fillStyle='#102f2c';cx.fillRect(0,0,s,s);
+ var x0=Math.max(0,Math.floor(sx/T)),x1=Math.min(Math.floor((PW-1)/T),Math.floor((sx+s-1)/T)),y0=Math.max(0,Math.floor(sy/T)),y1=Math.min(Math.floor((PH-1)/T),Math.floor((sy+s-1)/T));
+ for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){var t=tile(x,y);if(t)cx.drawImage(t,x*T-sx,y*T-sy)}
+ // warm the ring of tiles around the view so moving the cursor never shows an empty tile
+ for(var yy=y0-1;yy<=y1+1;yy++)for(var xx=x0-1;xx<=x1+1;xx++)if(xx>=0&&yy>=0&&xx*T<PW&&yy*T<PH)tile(xx,yy)}
+function place(){var r=im.getBoundingClientRect();ret.style.left=(tx/PW*r.width)+'px';ret.style.top=(ty/PH*r.height)+'px'}
+function loop(){cx0+=(tx-cx0)*.22;cy0+=(ty-cy0)*.22;if(Math.abs(tx-cx0)<.5&&Math.abs(ty-cy0)<.5){cx0=tx;cy0=ty;raf=0}else raf=requestAnimationFrame(loop);draw()}
+function set(e){var r=im.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<0||x>1||y<0||y>1)return;tx=x*PW;ty=y*PH;place();if(!raf)raf=requestAnimationFrame(loop)}
+box.addEventListener('pointermove',function(e){hov=true;set(e)});box.addEventListener('pointerdown',function(e){hov=true;set(e)});box.addEventListener('pointerleave',function(){hov=false});
+var bt=[].slice.call(lp.querySelectorAll('.lpb'));
+function show(v){if(v===V)return;var nx=tx/PW,ny=ty/PH,p=PL[v];V=v;PW=p.w;PH=p.h;DIR=p.d;lp.setAttribute('data-v',v);
+ bt.forEach(function(b,i){var on=i===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+ if(!hov){nx=p.fx;ny=p.fy}tx=nx*PW;ty=ny*PH;cx0=tx;cy0=ty;place();draw()}
+function auto(){clearInterval(tm);if(RM||sel||!vis)return;tm=setInterval(function(){show(V?0:1)},4000)}
+bt.forEach(function(b,i){b.addEventListener('click',function(){sel=true;clearInterval(tm);show(i)})});
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;auto()},{threshold:.35}).observe(lp)}else{vis=true;auto()}
+addEventListener('resize',function(){place();draw()});
+if(im.complete)place();else im.addEventListener('load',place);
+draw();place();
+})();
+(function(){var v=document.querySelector('.endv video');if(!v)return;if(RM)return;
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){if(en[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.25}).observe(v)}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}})();
+// open discussion: focus one question at a time
+(function(){var q=document.getElementById('dq');if(!q)return;var c=[].slice.call(q.querySelectorAll('.dc'));
+function pick(i){var on=i>=0&&!c[i].classList.contains('on');c.forEach(function(b,j){var a=on&&j===i;b.classList.toggle('on',a);b.setAttribute('aria-pressed',a?'true':'false')});q.classList.toggle('has',on)}
+c.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var r=q.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='Escape')pick(-1);else if(e.key>='1'&&e.key<='5'){var i=+e.key-1;if(!c[i].classList.contains('on'))pick(i)}})})();
+// reel focus pull: the photo nearest the middle of the screen is lit, the rest recede
+var reelFigs=[].slice.call(document.querySelectorAll('.reel .ph')),reelEl=document.querySelector('.reel');
+function focusPull(){if(!reelEl||!reelFigs.length)return;var vh=innerHeight,rr=reelEl.getBoundingClientRect();if(rr.bottom<-vh*.3||rr.top>vh*1.3)return;
+ var mid=vh/2,best=null,bd=1e9;
+ reelFigs.forEach(function(f){var r=f.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid),t=RM?1:Math.max(0,1-d/(vh*.55));f.style.setProperty('--f',t.toFixed(3));if(r.bottom>0&&r.top<vh&&d<bd){bd=d;best=f}});
+ reelFigs.forEach(function(f){f.classList.toggle('fo',f===best&&bd<vh*.4)})}
+focusPull();
+// full screen viewer for the reel and the brand galleries
+(function(){var lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Image viewer');
+ lb.innerHTML='<div class="lbn"></div><button type="button" class="lbb lbx" aria-label="Close">&#10005;</button><button type="button" class="lbb lbp" aria-label="Previous image">&#8592;</button><button type="button" class="lbb lbk" aria-label="Next image">&#8594;</button><img class="lbi" alt=""><div class="lbc"></div>';
+ document.body.appendChild(lb);
+ var im=lb.querySelector('.lbi'),cap=lb.querySelector('.lbc'),cn=lb.querySelector('.lbn'),bx=lb.querySelector('.lbx'),bp=lb.querySelector('.lbp'),bk=lb.querySelector('.lbk'),list=[],i=0,opener=null;
+ function ty(el){var p=el.parentElement,m=p&&p.style&&p.style.transform&&/translate3d\(0(?:px)?,\s*(-?[\d.]+)px/.exec(p.style.transform);return m?+m[1]:0}
+ function order(root){var a=[].slice.call(root.querySelectorAll('.ph')).map(function(f){var r=f.getBoundingClientRect();return{f:f,y:Math.round(r.top+scrollY-ty(f)),x:Math.round(r.left)}});a.sort(function(p,q){return Math.abs(p.y-q.y)<30?p.x-q.x:p.y-q.y});return a.map(function(o){return o.f})}
+ function pad(n){return n<10?'0'+n:String(n)}
+ function show(n){i=(n+list.length)%list.length;var f=list[i],s=f.querySelector('img'),fc=f.querySelector('figcaption');
+  im.classList.add('sw');im.onload=function(){im.classList.remove('sw')};im.alt=s.alt;im.src=s.currentSrc||s.src;
+  cap.textContent='';if(fc)[].slice.call(fc.childNodes).forEach(function(c){cap.appendChild(c.cloneNode(true))});
+  cn.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(list.length);
+  [i-1,i+1].forEach(function(k){var g=list[(k+list.length)%list.length].querySelector('img'),p=new Image();p.src=g.currentSrc||g.src})}
+ function open(f){opener=f;list=order(f.closest('.reel')||f.closest('.bgal'));i=list.indexOf(f);show(i);lb.classList.add('on');document.body.style.overflow='hidden';bx.focus()}
+ function close(){lb.classList.remove('on');document.body.style.overflow='';if(opener)opener.focus({preventScroll:true})}
+ [].slice.call(document.querySelectorAll('.reel .ph,.bgal .ph')).forEach(function(f){f.setAttribute('tabindex','0');f.setAttribute('role','button');var s=f.querySelector('img');if(s)f.setAttribute('aria-label','View full screen: '+s.alt)});
+ document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.reel .ph,.bgal .ph');if(f&&!lb.classList.contains('on'))open(f)});
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ bx.addEventListener('click',close);bp.addEventListener('click',function(){show(i-1)});bk.addEventListener('click',function(){show(i+1)});
+ document.addEventListener('keydown',function(e){var on=lb.classList.contains('on');
+  if(!on){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.reel .ph,.bgal .ph')){e.preventDefault();open(e.target)}return}
+  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);
+  else if(e.key==='Tab'){var t=[bx,bp,bk],k=t.indexOf(document.activeElement);e.preventDefault();t[(k+(e.shiftKey?-1:1)+3)%3].focus()}});
+ var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)show(d>0?i-1:i+1)},{passive:true})})();
+
+// next-quarter flow thumbnails: soft cross-fade through the frames while the card is on screen
+(function(){var th=[].slice.call(document.querySelectorAll('.th2'));if(!th.length)return;
+th.forEach(function(f,fi){var im=[].slice.call(f.querySelectorAll('img')),chip=f.querySelector('.thc2'),lab=chip?chip.getAttribute('data-l').split(','):null,k=0,tm=0,vis=false;
+ if(!im.length)return;im[0].classList.add('on');if(im.length<2||RM)return;
+ function step(){var o=im[k];k=(k+1)%im.length;im[k].classList.add('on');o.classList.remove('on');if(chip&&lab)chip.textContent=lab[k]||''}
+ function run(){clearInterval(tm);if(vis)tm=setInterval(step,im.length>4?1500:2400)}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)setTimeout(run,fi*180);else clearInterval(tm)},{threshold:.2}).observe(f)}else{vis=true;run()}})})();
+// log filter
+var f=document.querySelectorAll('.lgf button'),it=document.querySelectorAll('.lg');
+f.forEach(function(b){b.addEventListener('click',function(){f.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});var c=b.getAttribute('data-f');it.forEach(function(x){x.hidden=!(c==='all'||x.getAttribute('data-c')===c)})})});
+})();
+</script>
+
+
+</body></html>
